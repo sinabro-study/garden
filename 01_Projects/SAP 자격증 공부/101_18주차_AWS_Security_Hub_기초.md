@@ -8,7 +8,7 @@ Prod의 보안 그룹에서 인터넷 전체에 SSH를 허용하고 있다.
 
 ## 1. 보안 기준 검사와 위협 탐지를 한 화면에서 본다
 
-**AWS Security Hub CSPM(Cloud Security Posture Management)**은 활성화한 보안 기준에 따라 AWS 리소스 설정을 검사하고 결과를 보여준다.
+  **AWS Security Hub CSPM(Cloud Security Posture Management)**은 활성화한 보안 기준에 따라 AWS 리소스 설정을 검사하고 결과를 보여준다.
 여러 개의 검사 항목을 묶은 것을 **표준(Standard)**이라고 한다.
 개별 검사 항목은 **컨트롤(Control)**이라고 한다.
 
@@ -73,3 +73,17 @@ GuardDuty는 `ProdAppRole`의 의심스러운 API 사용을 탐지했다.
 
 **3-1.** `EC2.13` 실패가 표시되면 공개 SSH 규칙이 자동으로 사라질까?
 누가 규칙을 추가했는지 확인하려면 어느 서비스를 보고, 실제 규칙을 없애려면 어떤 조치가 필요할까?
+
+## 확인 문제 평가 · 2026-12-08
+
+정답 4개, 미응답 1개(2-1).
+
+- **1-1.** `EC2.13` 검사는 실패한다. AWS Config 규칙이 구성을 평가하고 Security Hub CSPM이 검사 결과를 보여준다.
+- **1-2.** GuardDuty가 의심스러운 역할 활동의 Finding을 생성한다. Security Hub CSPM의 Findings에서 이 결과와 `EC2.13` 검사 결과를 함께 볼 수 있다.
+- **2-1.** 미응답.
+- **2-2.** AWS Security Hub에서 여러 보안 서비스의 결과를 함께 분석해 대응 우선순위를 정한다.
+- **3-1.** 검사 실패만으로 공개 SSH 규칙은 자동 제거되지 않는다. CloudTrail의 `AuthorizeSecurityGroupIngress` 이벤트로 호출 주체를 확인하고 보안 그룹에서 해당 인바운드 규칙을 제거한다.
+
+**2-1 보완 답변 · 2026-12-08.** 평가 규칙을 언급한 답은 부분 정답이다. `EC2.13`은 이미 켜져 있다. 해당 리전의 AWS Config 구성 기록기에서 보안 그룹(`AWS::EC2::SecurityGroup`)을 기록하도록 설정해야 한다.
+
+**2-1 보완 확인.** AWS Config의 구성 기록 대상으로 `AWS::EC2::SecurityGroup`을 선택한다고 정확히 답했다. 보완 후 최종 5/5로 수업을 마쳤다.
