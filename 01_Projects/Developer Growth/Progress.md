@@ -20,3 +20,17 @@
 | --- | --- | --- | --- |
 | 2026-12-07 | Studied (학습 완료, 이해도 검증 일부 보류). Sliding Window, FIFO 큐, 만료 경계와 정렬 불변식, 전체 O(N) 및 공간 O(K) | Kotlin 구현 코드 검토 통과; 실제 테스트 실행 결과는 확인되지 않음 | 분할 상환 분석의 총합 증명, 상수와 입력 변수 구분, 개별 반복 최악 O(K)와 전체 O(N) 구분을 동적 배열 또는 두 스택 큐로 재검증 |
 | 2026-12-08 | Studied (이론 이해도 검증 완료). CPU Cache 계층, Cache Line, Hit/Miss, 공간적·시간적 지역성, LRU와 Working Set, JVM IntArray(int[]) 및 Array<Int>/ArrayList<Int>의 Boxing·참조 배치 차이. 전날 분할 상환 분석 복습: 개별 원소 삭제 O(1), 총 삭제 횟수는 삽입 횟수 이하 | 이론 문제 검증: stride 16에서 Hit 0%, 데이터 활용률 6.25%; 2라인 LRU에서 정방향·역방향 순회 총 Miss 6회, Hit Ratio 95.3125%. JVM 자료구조 비교 정답. 실제 성능 측정은 생략 | 입력 크기 정의와 바이트/원소 단위 구분을 주의하고, JVM 성능 최적화 학습 시 JMH 및 순차·간격 접근 벤치마크 재방문 |
+| 2026-12-09 | Linearizability, Sequential Consistency, Eventual Consistency, 세션 보장, 버전 기반 캐시 갱신, 연속 처리 watermark | 실행 이력 문제 일부 오답 교정 및 추가 문제 정답; 구매 직후 최소 버전 읽기와 DB atomic update 설계; 실제 구현 미검증 | 겹치는 연산과 동일 클라이언트 순서 재검증, 이벤트 누락 복구 심화는 추후, 실전 C 및 정리 남음 |
+| 2026-12-10 | 장애 격리, 공유 자원, Bulkhead, Little's Law, Timeout과 취소, Retry 증폭, Circuit Breaker, 분산 Rate Limiter | 동시성/처리량 계산 오답 교정 후 추가 문제 정답; Timeout 반례 및 재시도 증폭 이해; 인스턴스별 제한과 전체 제한 계산 일부 오답 교정; 실제 구현 미검증 | HALF_OPEN 전체 시험 호출 수와 전역 허용량 재검증; 이해도 검증 H부터 재개 |
+
+## 학습 상태
+
+자료 발행과 학습 상태는 별개입니다. Published: 자료 발행, In Progress: 학습 진행 중, Studied: 학습 완료·일부 검증 보류, Verified: 학습 및 계획된 이해도 검증 완료. 실습 생략 여부는 회고에 명시합니다. 새 발행 자료에 별도 학습 상태가 없으면 Published로 간주합니다.
+
+| 날짜 | 상태 | 마지막 학습 위치 / 다음 단계 |
+| --- | --- | --- |
+| 2026-12-07 | Studied | 분할 상환 분석 추가 검증 |
+| 2026-12-08 | Verified | 이론 검증 완료; 실제 성능 측정은 추후 JMH 학습에서 진행 |
+| 2026-12-09 | In Progress | 실전 B 심화까지 진행; 실전 C 및 최종 정리 남음 |
+| 2026-12-10 | In Progress | 이해도 검증 H (Local Fallback 설계)부터 재개 |
+| 2026-12-11 | Published | 학습 시작 전 |
