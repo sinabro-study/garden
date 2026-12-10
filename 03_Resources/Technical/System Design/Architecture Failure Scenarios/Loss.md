@@ -8,11 +8,11 @@
 
 ## 2. 구체적인 실패 시나리오
 
-[DB](../../Dictionary/README.md#db) commit 직후 Kafka publish 전 프로세스가 죽는다. 또는 consumer가 메시지를 ack한 뒤 DB 트랜잭션이 실패한다.
+[[03_Resources/Technical/Dictionary/README#^db|DB]] commit 직후 Kafka publish 전 프로세스가 죽는다. 또는 consumer가 메시지를 ack한 뒤 [[03_Resources/Technical/Dictionary/README#^db|DB]] 트랜잭션이 실패한다.
 
 ## 3. 근본 원인 및 발생 메커니즘
 
-dual write, ack 시점 오류, 메모리 큐, 만료·[DLQ](../../Dictionary/README.md#dlq) 무관심, offset과 DB commit 원자성 착각.
+dual write, ack 시점 오류, 메모리 큐, 만료·[[03_Resources/Technical/Dictionary/README#^dlq|DLQ]] 무관심, offset과 [[03_Resources/Technical/Dictionary/README#^db|DB]] commit 원자성 착각.
 
 ## 4. 시스템 및 비즈니스 영향
 
@@ -20,11 +20,11 @@ dual write, ack 시점 오류, 메모리 큐, 만료·[DLQ](../../Dictionary/REA
 
 ## 5. 사전 예방 전략
 
-transactional [outbox](../../Dictionary/README.md#outbox-pattern), ack-after-commit, durable queue, 재시도/DLQ와 재처리 절차, 주기적 대사를 쓴다.
+transactional [[03_Resources/Technical/Dictionary/README#^outbox-pattern|outbox]], ack-after-commit, durable queue, 재시도/[[03_Resources/Technical/Dictionary/README#^dlq|DLQ]]와 재처리 절차, 주기적 대사를 쓴다.
 
 ## 6. 장애 감지 전략
 
-outbox 미발행 age, 메시지 수 대비 업무 건수, DLQ 증가, end-to-end 처리 누락을 알린다.
+[[03_Resources/Technical/Dictionary/README#^outbox-pattern|outbox]] 미발행 age, 메시지 수 대비 업무 건수, [[03_Resources/Technical/Dictionary/README#^dlq|DLQ]] 증가, end-to-end 처리 누락을 알린다.
 
 ## 7. 장애 대응 및 복구 전략
 
@@ -32,11 +32,11 @@ outbox 미발행 age, 메시지 수 대비 업무 건수, DLQ 증가, end-to-end
 
 ## 8. 해결 전략의 한계 및 Trade-off
 
-내구성 옵션 비용과 지연, DLQ는 자동 해결이 아니라 수동 큐가 될 수 있다.
+내구성 옵션 비용과 지연, [[03_Resources/Technical/Dictionary/README#^dlq|DLQ]]는 자동 해결이 아니라 수동 큐가 될 수 있다.
 
 ## 9. 다른 실패 시나리오와의 복합 발생
 
-중복과 순서가 함께 생길 수 있고 장기 지연은 [TTL](../../Dictionary/README.md#ttl) 만료·보상 불가로 번진다.
+중복과 순서가 함께 생길 수 있고 장기 지연은 [[03_Resources/Technical/Dictionary/README#^ttl|TTL]] 만료·보상 불가로 번진다.
 
 ## 10. 재현 및 검증 방법
 
@@ -52,14 +52,14 @@ commit/ack 각 경계에서 프로세스 종료를 주입하고 원장과 소비
 
 ## 사고 훈련
 
-Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 DB 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
+Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 [[03_Resources/Technical/Dictionary/README#^db|DB]] 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
 
 - **Why:** 어떤 경계와 가정 때문에 첫 실패가 일어났는가?
 - **Mechanism:** timeout, 재시도, 풀 점유, 이벤트 발행은 어떤 순서로 상호작용하는가?
 - **Limitation:** 예방책은 어느 부하·장애 조건에서 한계에 이르는가?
 - **Alternative:** sync 처리, 큐잉, 제한 모드 중 어떤 대안을 고려할 수 있는가?
 - **Trade-off:** 응답 지연·중복 위험·비용·운영 복잡도 사이에서 무엇을 택하는가?
-- **Counterexample:** 재시도를 제거하거나 DB 용량을 늘리는 판단이 오히려 틀릴 조건은?
-- **Verification:** 장애 주입, 불변식, SLI와 대사로 어떤 증거를 얻을 것인가?
+- **Counterexample:** 재시도를 제거하거나 [[03_Resources/Technical/Dictionary/README#^db|DB]] 용량을 늘리는 판단이 오히려 틀릴 조건은?
+- **Verification:** 장애 주입, 불변식, [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 대사로 어떤 증거를 얻을 것인가?
 
 관련 품질 속성: [확장성](../Architecture%20Quality%20Attributes/Scalability.md), [신뢰성](../Architecture%20Quality%20Attributes/Reliability.md), [장애 내성](../Architecture%20Quality%20Attributes/Fault%20Tolerance.md), [복구 가능성](../Architecture%20Quality%20Attributes/Recoverability.md).

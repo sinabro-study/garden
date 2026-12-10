@@ -8,19 +8,19 @@
 
 ## 2. 구체적인 실패 시나리오
 
-요청이 Spring에서 MySQL 조회를 기다리는 동안 호출 스레드와 [DB](../../Dictionary/README.md#db) 커넥션을 붙든다. 클라이언트 timeout 후에도 서버 작업은 계속되어 재시도가 부하를 키운다.
+요청이 Spring에서 MySQL 조회를 기다리는 동안 호출 스레드와 [[03_Resources/Technical/Dictionary/README#^db|DB]] 커넥션을 붙든다. 클라이언트 timeout 후에도 서버 작업은 계속되어 재시도가 부하를 키운다.
 
 ## 3. 근본 원인 및 발생 메커니즘
 
-전체 deadline 부재, 무한/큰 timeout, [fan-out](../../Dictionary/README.md#fan-out) 중 가장 느린 의존성, 재시도 backoff·jitter 누락.
+전체 deadline 부재, 무한/큰 timeout, [[03_Resources/Technical/Dictionary/README#^fan-out|fan-out]] 중 가장 느린 의존성, 재시도 backoff·jitter 누락.
 
 ## 4. 시스템 및 비즈니스 영향
 
-[p99](../../Dictionary/README.md#p50-p95-p99) 악화, thread/connection pool 고갈, 연쇄 장애, 클라이언트의 중복 요청이 발생한다.
+[[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p99]] 악화, thread/connection pool 고갈, 연쇄 장애, 클라이언트의 중복 요청이 발생한다.
 
 ## 5. 사전 예방 전략
 
-전파된 deadline, 단계별 timeout, bounded retry, [circuit breaker](../../Dictionary/README.md#circuit-breaker), [bulkhead](../../Dictionary/README.md#bulkhead), 큐 기반 비동기화를 둔다.
+전파된 deadline, 단계별 timeout, bounded retry, [[03_Resources/Technical/Dictionary/README#^circuit-breaker|circuit breaker]], [[03_Resources/Technical/Dictionary/README#^bulkhead|bulkhead]], 큐 기반 비동기화를 둔다.
 
 ## 6. 장애 감지 전략
 
@@ -36,11 +36,11 @@
 
 ## 9. 다른 실패 시나리오와의 복합 발생
 
-포화 및 장애 시나리오와 결합돼 자원 고갈을 일으키며, 재시도는 중복·순서 역전을 만든다.
+[[03_Resources/Technical/Dictionary/README#^saturation|포화]] 및 장애 시나리오와 결합돼 자원 고갈을 일으키며, 재시도는 중복·순서 역전을 만든다.
 
 ## 10. 재현 및 검증 방법
 
-의존성 응답에 지연을 주입하고 부하를 단계적으로 올려 p99, 풀 점유, 오류율, 회복시간을 기록한다.
+의존성 응답에 지연을 주입하고 부하를 단계적으로 올려 [[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p99]], 풀 점유, 오류율, 회복시간을 기록한다.
 
 ## 11. 설계 체크리스트
 
@@ -52,14 +52,14 @@
 
 ## 사고 훈련
 
-Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 DB 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
+Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 [[03_Resources/Technical/Dictionary/README#^db|DB]] 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
 
 - **Why:** 어떤 경계와 가정 때문에 첫 실패가 일어났는가?
 - **Mechanism:** timeout, 재시도, 풀 점유, 이벤트 발행은 어떤 순서로 상호작용하는가?
 - **Limitation:** 예방책은 어느 부하·장애 조건에서 한계에 이르는가?
 - **Alternative:** sync 처리, 큐잉, 제한 모드 중 어떤 대안을 고려할 수 있는가?
 - **Trade-off:** 응답 지연·중복 위험·비용·운영 복잡도 사이에서 무엇을 택하는가?
-- **Counterexample:** 재시도를 제거하거나 DB 용량을 늘리는 판단이 오히려 틀릴 조건은?
-- **Verification:** 장애 주입, 불변식, SLI와 대사로 어떤 증거를 얻을 것인가?
+- **Counterexample:** 재시도를 제거하거나 [[03_Resources/Technical/Dictionary/README#^db|DB]] 용량을 늘리는 판단이 오히려 틀릴 조건은?
+- **Verification:** 장애 주입, 불변식, [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 대사로 어떤 증거를 얻을 것인가?
 
 관련 품질 속성: [확장성](../Architecture%20Quality%20Attributes/Scalability.md), [신뢰성](../Architecture%20Quality%20Attributes/Reliability.md), [장애 내성](../Architecture%20Quality%20Attributes/Fault%20Tolerance.md), [복구 가능성](../Architecture%20Quality%20Attributes/Recoverability.md).

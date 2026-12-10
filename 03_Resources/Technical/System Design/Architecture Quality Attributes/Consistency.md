@@ -8,11 +8,11 @@
 
 ## 2. 주요 측정 지표
 
-복제 지연, [stale read](../../Dictionary/README.md#stale-read) 비율, 충돌률, 불변식 위반, 수렴 시간. “일관성”을 데이터 항목과 연산별로 정의한다.
+복제 지연, [[03_Resources/Technical/Dictionary/README#^stale-read|stale read]] 비율, 충돌률, 불변식 위반, 수렴 시간. “일관성”을 데이터 항목과 연산별로 정의한다.
 
 ## 3. 내부 동작 원리
 
-비동기 복제에서는 쓰기 승인 후 복제본 적용 전 읽기가 과거 값을 볼 수 있다. 네트워크 분할 상황에서는 모든 노드의 최신성·가용성을 동시에 보장할 수 없는 제약이 나타난다.
+비동기 복제에서는 쓰기 승인 후 복제본 적용 전 읽기가 과거 값을 볼 수 있다. 네트워크 분할 상황에서는 모든 노드의 최신성·[[03_Resources/Technical/Dictionary/README#^availability|가용성]]을 동시에 보장할 수 없는 제약이 나타난다.
 
 ## 4. 설계 전략과 대안
 
@@ -20,11 +20,11 @@ MySQL 트랜잭션/격리수준, 단일 writer, optimistic/pessimistic locking, 
 
 ## 5. 기술적 한계 및 Trade-off
 
-강한 일관성은 네트워크 왕복과 가용성 비용을 높인다. 최종 일관성은 사용자 경험·충돌 해결·보상 설계를 요구한다.
+강한 일관성은 네트워크 왕복과 [[03_Resources/Technical/Dictionary/README#^availability|가용성]] 비용을 높인다. 최종 일관성은 사용자 경험·충돌 해결·보상 설계를 요구한다.
 
 ## 6. 다른 품질 속성과의 관계 및 충돌
 
-성능과 가용성의 선택에 영향을 준다. 캐시는 성능을 높이지만 stale window를 만든다.
+성능과 [[03_Resources/Technical/Dictionary/README#^availability|가용성]]의 선택에 영향을 준다. 캐시는 성능을 높이지만 stale window를 만든다.
 
 ## 7. 실무 적용 사례
 
@@ -44,7 +44,7 @@ MySQL 트랜잭션/격리수준, 단일 writer, optimistic/pessimistic locking, 
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 API가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

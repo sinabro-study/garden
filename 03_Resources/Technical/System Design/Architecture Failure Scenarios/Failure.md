@@ -4,7 +4,7 @@
 
 ## 1. 개념 및 발생 조건
 
-프로세스·노드·[AZ](../../Dictionary/README.md#az)·외부 서비스 또는 담당 구성 요소가 비정상 종료되거나 응답하지 않는 조건. 배포 오류와 공통 의존성 장애도 포함한다.
+프로세스·노드·[[03_Resources/Technical/Dictionary/README#^az|AZ]]·외부 서비스 또는 담당 구성 요소가 비정상 종료되거나 응답하지 않는 조건. 배포 오류와 공통 의존성 장애도 포함한다.
 
 ## 2. 구체적인 실패 시나리오
 
@@ -20,11 +20,11 @@ MySQL writer가 끊겼는데 애플리케이션은 기존 커넥션을 재사용
 
 ## 5. 사전 예방 전략
 
-[SPOF](../../Dictionary/README.md#spof) 및 공통 원인 분석, 다중 AZ, 준비/생존 프로브 분리, 연결 재생성·시간제한, 대체 경로, 안전한 제한 모드를 설계한다.
+[[03_Resources/Technical/Dictionary/README#^spof|SPOF]] 및 공통 원인 분석, 다중 [[03_Resources/Technical/Dictionary/README#^az|AZ]], 준비/생존 프로브 분리, 연결 재생성·시간제한, 대체 경로, 안전한 제한 모드를 설계한다.
 
 ## 6. 장애 감지 전략
 
-synthetic journey, 의존성별 오류/가용성, 장애조치 이벤트, [DB](../../Dictionary/README.md#db) connection 상태를 알린다. 단순 Pod 수는 사용자 영향 지표가 아니다.
+synthetic journey, 의존성별 오류/[[03_Resources/Technical/Dictionary/README#^availability|가용성]], 장애조치 이벤트, [[03_Resources/Technical/Dictionary/README#^db|DB]] connection 상태를 알린다. 단순 Pod 수는 사용자 영향 지표가 아니다.
 
 ## 7. 장애 대응 및 복구 전략
 
@@ -40,7 +40,7 @@ synthetic journey, 의존성별 오류/가용성, 장애조치 이벤트, [DB](.
 
 ## 10. 재현 및 검증 방법
 
-프로세스 kill, AZ/네트워크 차단, DB failover를 각각 재현하고 [SLO](../../Dictionary/README.md#slo)·[RTO](../../Dictionary/README.md#rto)·중복 여부를 확인한다.
+프로세스 kill, [[03_Resources/Technical/Dictionary/README#^az|AZ]]/네트워크 차단, [[03_Resources/Technical/Dictionary/README#^db|DB]] failover를 각각 재현하고 [[03_Resources/Technical/Dictionary/README#^slo|SLO]]·[[03_Resources/Technical/Dictionary/README#^rto|RTO]]·중복 여부를 확인한다.
 
 ## 11. 설계 체크리스트
 
@@ -52,14 +52,14 @@ synthetic journey, 의존성별 오류/가용성, 장애조치 이벤트, [DB](.
 
 ## 사고 훈련
 
-Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 DB 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
+Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 [[03_Resources/Technical/Dictionary/README#^db|DB]] 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
 
 - **Why:** 어떤 경계와 가정 때문에 첫 실패가 일어났는가?
 - **Mechanism:** timeout, 재시도, 풀 점유, 이벤트 발행은 어떤 순서로 상호작용하는가?
 - **Limitation:** 예방책은 어느 부하·장애 조건에서 한계에 이르는가?
 - **Alternative:** sync 처리, 큐잉, 제한 모드 중 어떤 대안을 고려할 수 있는가?
 - **Trade-off:** 응답 지연·중복 위험·비용·운영 복잡도 사이에서 무엇을 택하는가?
-- **Counterexample:** 재시도를 제거하거나 DB 용량을 늘리는 판단이 오히려 틀릴 조건은?
-- **Verification:** 장애 주입, 불변식, SLI와 대사로 어떤 증거를 얻을 것인가?
+- **Counterexample:** 재시도를 제거하거나 [[03_Resources/Technical/Dictionary/README#^db|DB]] 용량을 늘리는 판단이 오히려 틀릴 조건은?
+- **Verification:** 장애 주입, 불변식, [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 대사로 어떤 증거를 얻을 것인가?
 
 관련 품질 속성: [확장성](../Architecture%20Quality%20Attributes/Scalability.md), [신뢰성](../Architecture%20Quality%20Attributes/Reliability.md), [장애 내성](../Architecture%20Quality%20Attributes/Fault%20Tolerance.md), [복구 가능성](../Architecture%20Quality%20Attributes/Recoverability.md).

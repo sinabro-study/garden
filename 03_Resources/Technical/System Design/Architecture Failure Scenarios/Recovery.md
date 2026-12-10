@@ -8,7 +8,7 @@
 
 ## 2. 구체적인 실패 시나리오
 
-Kafka consumer가 오래 중단됐다 복귀하며 오래된 이벤트를 대량 재생한다. 신규 트래픽과 경쟁해 DB를 포화시키고 이미 수동 보정된 상태를 덮어쓴다.
+Kafka consumer가 오래 중단됐다 복귀하며 오래된 이벤트를 대량 재생한다. 신규 트래픽과 경쟁해 [[03_Resources/Technical/Dictionary/README#^db|DB]]를 [[03_Resources/Technical/Dictionary/README#^saturation|포화]]시키고 이미 수동 보정된 상태를 덮어쓴다.
 
 ## 3. 근본 원인 및 발생 메커니즘
 
@@ -16,7 +16,7 @@ Kafka consumer가 오래 중단됐다 복귀하며 오래된 이벤트를 대량
 
 ## 4. 시스템 및 비즈니스 영향
 
-복구 후 재장애, 데이터 역전/중복, [RTO](../../Dictionary/README.md#rto) 초과, 수동 대응 부담이 나타난다.
+복구 후 재장애, 데이터 역전/중복, [[03_Resources/Technical/Dictionary/README#^rto|RTO]] 초과, 수동 대응 부담이 나타난다.
 
 ## 5. 사전 예방 전략
 
@@ -32,7 +32,7 @@ Kafka consumer가 오래 중단됐다 복귀하며 오래된 이벤트를 대량
 
 ## 8. 해결 전략의 한계 및 Trade-off
 
-느린 복구는 서비스 지연을 연장한다. 수동 게이트는 안전성을 높이는 대신 RTO를 늘린다.
+느린 복구는 서비스 지연을 연장한다. 수동 게이트는 안전성을 높이는 대신 [[03_Resources/Technical/Dictionary/README#^rto|RTO]]를 늘린다.
 
 ## 9. 다른 실패 시나리오와의 복합 발생
 
@@ -40,7 +40,7 @@ loss, ordering, duplication, expiration과 복합된다. 백업 복원 후 외�
 
 ## 10. 재현 및 검증 방법
 
-백업 복원과 consumer backlog 재생을 함께 연습하고 기존/신규 이벤트가 불변식을 보존하는지 확인한다. RTO/[RPO](../../Dictionary/README.md#rpo) 실측은 [복구 가능성](../Architecture%20Quality%20Attributes/Recoverability.md) 참조.
+백업 복원과 consumer backlog 재생을 함께 연습하고 기존/신규 이벤트가 불변식을 보존하는지 확인한다. [[03_Resources/Technical/Dictionary/README#^rto|RTO]]/[[03_Resources/Technical/Dictionary/README#^rpo|RPO]] 실측은 [복구 가능성](../Architecture%20Quality%20Attributes/Recoverability.md) 참조.
 
 ## 11. 설계 체크리스트
 
@@ -52,14 +52,14 @@ loss, ordering, duplication, expiration과 복합된다. 백업 복원 후 외�
 
 ## 사고 훈련
 
-Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 [DB](../../Dictionary/README.md#db) 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
+Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 [[03_Resources/Technical/Dictionary/README#^db|DB]] 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
 
 - **Why:** 어떤 경계와 가정 때문에 첫 실패가 일어났는가?
 - **Mechanism:** timeout, 재시도, 풀 점유, 이벤트 발행은 어떤 순서로 상호작용하는가?
 - **Limitation:** 예방책은 어느 부하·장애 조건에서 한계에 이르는가?
 - **Alternative:** sync 처리, 큐잉, 제한 모드 중 어떤 대안을 고려할 수 있는가?
 - **Trade-off:** 응답 지연·중복 위험·비용·운영 복잡도 사이에서 무엇을 택하는가?
-- **Counterexample:** 재시도를 제거하거나 DB 용량을 늘리는 판단이 오히려 틀릴 조건은?
-- **Verification:** 장애 주입, 불변식, SLI와 대사로 어떤 증거를 얻을 것인가?
+- **Counterexample:** 재시도를 제거하거나 [[03_Resources/Technical/Dictionary/README#^db|DB]] 용량을 늘리는 판단이 오히려 틀릴 조건은?
+- **Verification:** 장애 주입, 불변식, [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 대사로 어떤 증거를 얻을 것인가?
 
 관련 품질 속성: [확장성](../Architecture%20Quality%20Attributes/Scalability.md), [신뢰성](../Architecture%20Quality%20Attributes/Reliability.md), [장애 내성](../Architecture%20Quality%20Attributes/Fault%20Tolerance.md), [복구 가능성](../Architecture%20Quality%20Attributes/Recoverability.md).

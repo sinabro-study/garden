@@ -8,15 +8,15 @@
 
 ## 2. 주요 측정 지표
 
-요청량·동시성·데이터량을 분리하고 처리량, [p95](../../Dictionary/README.md#p50-p95-p99)/[p99](../../Dictionary/README.md#p50-p95-p99) 지연, 비용/요청, 큐 대기시간을 부하 구간별로 잰다.
+요청량·동시성·데이터량을 분리하고 처리량, [[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p95]]/[[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p99]] 지연, 비용/요청, 큐 대기시간을 부하 구간별로 잰다.
 
 ## 3. 내부 동작 원리
 
-[CPU](../../Dictionary/README.md#cpu) 증가가 선형으로 처리량을 늘리지 않는 이유는 [DB](../../Dictionary/README.md#db) lock, connection pool, [hot key](../../Dictionary/README.md#hot-key) 같은 공유 병목 때문이다. Spring 인스턴스만 늘리면 MySQL 최대 연결 수나 Redis 단일 키가 먼저 한계에 도달할 수 있다.
+[[03_Resources/Technical/Dictionary/README#^cpu|CPU]] 증가가 선형으로 처리량을 늘리지 않는 이유는 [[03_Resources/Technical/Dictionary/README#^db|DB]] lock, connection pool, [[03_Resources/Technical/Dictionary/README#^hot-key|hot key]] 같은 공유 병목 때문이다. Spring 인스턴스만 늘리면 MySQL 최대 연결 수나 Redis 단일 키가 먼저 한계에 도달할 수 있다.
 
 ## 4. 설계 전략과 대안
 
-수직 확장은 단순하지만 상한·단일 장애점이 남는다. 수평 확장은 stateless 처리, 샤딩, 비동기 큐, 캐시를 조합한다. 읽기 복제본은 읽기 확장에 유효하지만 복제 지연과 쓰기 병목을 해결하지 않는다.
+수직 확장은 단순하지만 상한·단일 장애점이 남는다. [[03_Resources/Technical/Dictionary/README#^scale-out|수평 확장]]은 stateless 처리, 샤딩, 비동기 큐, 캐시를 조합한다. 읽기 복제본은 읽기 확장에 유효하지만 복제 지연과 쓰기 병목을 해결하지 않는다.
 
 ## 5. 기술적 한계 및 Trade-off
 
@@ -24,7 +24,7 @@
 
 ## 6. 다른 품질 속성과의 관계 및 충돌
 
-가용성·비용·일관성과 연결된다. 중복 용량은 장애 여유를 주지만 비용을 높이며, 비동기화는 처리량을 높이는 대신 가시 지연을 허용한다.
+[[03_Resources/Technical/Dictionary/README#^availability|가용성]]·비용·일관성과 연결된다. 중복 용량은 장애 여유를 주지만 비용을 높이며, 비동기화는 처리량을 높이는 대신 가시 지연을 허용한다.
 
 ## 7. 실무 적용 사례
 
@@ -32,7 +32,7 @@
 
 ## 8. 검증 방법
 
-대표 부하와 급증/장시간 부하를 구분해 부하 시험하고, 한계점에서 큐 길이·DB 대기·오류율을 관측한다.
+대표 부하와 급증/장시간 부하를 구분해 부하 시험하고, 한계점에서 큐 길이·[[03_Resources/Technical/Dictionary/README#^db|DB]] 대기·오류율을 관측한다.
 
 ## 9. 설계 체크리스트
 
@@ -44,7 +44,7 @@
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 API가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

@@ -12,7 +12,7 @@
 
 ## 3. 근본 원인 및 발생 메커니즘
 
-읽기-수정-쓰기 분리, 트랜잭션 범위 밖 검사, 격리수준 오해, 분산 락 [lease](../../Dictionary/README.md#lease) 만료 후 구 주체 지속 실행.
+읽기-수정-쓰기 분리, 트랜잭션 범위 밖 검사, 격리수준 오해, 분산 락 [[03_Resources/Technical/Dictionary/README#^lease|lease]] 만료 후 구 주체 지속 실행.
 
 ## 4. 시스템 및 비즈니스 영향
 
@@ -20,7 +20,7 @@
 
 ## 5. 사전 예방 전략
 
-[DB](../../Dictionary/README.md#db) 제약/원자 update, version 기반 optimistic lock, 필요 시 행 잠금, 일관된 lock 순서, 짧은 트랜잭션을 고른다.
+[[03_Resources/Technical/Dictionary/README#^db|DB]] 제약/원자 update, version 기반 optimistic lock, 필요 시 행 잠금, 일관된 lock 순서, 짧은 트랜잭션을 고른다.
 
 ## 6. 장애 감지 전략
 
@@ -32,7 +32,7 @@
 
 ## 8. 해결 전략의 한계 및 Trade-off
 
-락은 처리량과 가용성을 낮추고 optimistic 재시도는 hot row에서 폭증한다. 애플리케이션 검사만으로 경쟁을 차단하지 못한다.
+락은 처리량과 [[03_Resources/Technical/Dictionary/README#^availability|가용성]]을 낮추고 optimistic 재시도는 hot row에서 폭증한다. 애플리케이션 검사만으로 경쟁을 차단하지 못한다.
 
 ## 9. 다른 실패 시나리오와의 복합 발생
 
@@ -40,7 +40,7 @@
 
 ## 10. 재현 및 검증 방법
 
-동시 barrier로 경합 테스트하고 DB 격리수준·제약·최종 원장 상태를 확인한다. 관련 [Lock](../../../../04_Archive/면접%20준비/04_단원_04_Lock.md), [MVCC](../../../../04_Archive/면접%20준비/03_단원_03_MVCC.md) 자료 참조.
+동시 barrier로 경합 테스트하고 [[03_Resources/Technical/Dictionary/README#^db|DB]] 격리수준·제약·최종 원장 상태를 확인한다. 관련 [Lock](../../../../04_Archive/면접%20준비/04_단원_04_Lock.md), [MVCC](../../../../04_Archive/면접%20준비/03_단원_03_MVCC.md) 자료 참조.
 
 ## 11. 설계 체크리스트
 
@@ -52,14 +52,14 @@
 
 ## 사고 훈련
 
-Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 DB 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
+Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 [[03_Resources/Technical/Dictionary/README#^db|DB]] 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
 
 - **Why:** 어떤 경계와 가정 때문에 첫 실패가 일어났는가?
 - **Mechanism:** timeout, 재시도, 풀 점유, 이벤트 발행은 어떤 순서로 상호작용하는가?
 - **Limitation:** 예방책은 어느 부하·장애 조건에서 한계에 이르는가?
 - **Alternative:** sync 처리, 큐잉, 제한 모드 중 어떤 대안을 고려할 수 있는가?
 - **Trade-off:** 응답 지연·중복 위험·비용·운영 복잡도 사이에서 무엇을 택하는가?
-- **Counterexample:** 재시도를 제거하거나 DB 용량을 늘리는 판단이 오히려 틀릴 조건은?
-- **Verification:** 장애 주입, 불변식, SLI와 대사로 어떤 증거를 얻을 것인가?
+- **Counterexample:** 재시도를 제거하거나 [[03_Resources/Technical/Dictionary/README#^db|DB]] 용량을 늘리는 판단이 오히려 틀릴 조건은?
+- **Verification:** 장애 주입, 불변식, [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 대사로 어떤 증거를 얻을 것인가?
 
 관련 품질 속성: [확장성](../Architecture%20Quality%20Attributes/Scalability.md), [신뢰성](../Architecture%20Quality%20Attributes/Reliability.md), [장애 내성](../Architecture%20Quality%20Attributes/Fault%20Tolerance.md), [복구 가능성](../Architecture%20Quality%20Attributes/Recoverability.md).

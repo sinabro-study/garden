@@ -8,7 +8,7 @@
 
 ## 2. 주요 측정 지표
 
-증상 탐지 시간, 알림 정밀도/재현율, trace 연결률, cardinality, 주요 여정별 [SLI](../../Dictionary/README.md#sli).
+증상 탐지 시간, 알림 정밀도/재현율, trace 연결률, cardinality, 주요 여정별 [[03_Resources/Technical/Dictionary/README#^sli|SLI]].
 
 ## 3. 내부 동작 원리
 
@@ -16,7 +16,7 @@
 
 ## 4. 설계 전략과 대안
 
-구조화 로그, RED/USE 지표, OpenTelemetry trace/context propagation, 비즈니스 이벤트, [SLO](../../Dictionary/README.md#slo) 기반 알림을 조합한다.
+구조화 로그, [[03_Resources/Technical/Dictionary/README#^red-method|RED]]/[[03_Resources/Technical/Dictionary/README#^use-method|USE]] 지표, OpenTelemetry trace/context propagation, 비즈니스 이벤트, [[03_Resources/Technical/Dictionary/README#^slo|SLO]] 기반 알림을 조합한다.
 
 ## 5. 기술적 한계 및 Trade-off
 
@@ -44,7 +44,7 @@
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 API가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

@@ -12,7 +12,7 @@
 
 ## 3. 근본 원인 및 발생 메커니즘
 
-비멱등 [API](../../Dictionary/README.md#api), 처리 결과 저장과 부작용 분리, [idempotency key](../../Dictionary/README.md#idempotency-key) 범위/[TTL](../../Dictionary/README.md#ttl) 오류, 동시 키 경쟁.
+비멱등 [[03_Resources/Technical/Dictionary/README#^api|API]], 처리 결과 저장과 부작용 분리, [[03_Resources/Technical/Dictionary/README#^idempotency-key|idempotency key]] 범위/[[03_Resources/Technical/Dictionary/README#^ttl|TTL]] 오류, 동시 키 경쟁.
 
 ## 4. 시스템 및 비즈니스 영향
 
@@ -20,7 +20,7 @@
 
 ## 5. 사전 예방 전략
 
-요청 키와 payload hash를 저장하고 unique 제약으로 경쟁을 막는다. 결과를 재사용하며 외부 부작용에는 provider idempotency 또는 outbox를 고려한다.
+요청 키와 payload hash를 저장하고 unique 제약으로 경쟁을 막는다. 결과를 재사용하며 외부 부작용에는 provider idempotency 또는 [[03_Resources/Technical/Dictionary/README#^outbox-pattern|outbox]]를 고려한다.
 
 ## 6. 장애 감지 전략
 
@@ -32,7 +32,7 @@
 
 ## 8. 해결 전략의 한계 및 Trade-off
 
-키 TTL이 너무 짧으면 중복이 다시 열리고 길면 저장/개인정보 비용이 든다. 임의의 exactly-once 약속은 경계 밖을 보장하지 않는다.
+키 [[03_Resources/Technical/Dictionary/README#^ttl|TTL]]이 너무 짧으면 중복이 다시 열리고 길면 저장/개인정보 비용이 든다. 임의의 exactly-once 약속은 경계 밖을 보장하지 않는다.
 
 ## 9. 다른 실패 시나리오와의 복합 발생
 
@@ -52,14 +52,14 @@
 
 ## 사고 훈련
 
-Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 [DB](../../Dictionary/README.md#db) 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
+Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 [[03_Resources/Technical/Dictionary/README#^db|DB]] 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
 
 - **Why:** 어떤 경계와 가정 때문에 첫 실패가 일어났는가?
 - **Mechanism:** timeout, 재시도, 풀 점유, 이벤트 발행은 어떤 순서로 상호작용하는가?
 - **Limitation:** 예방책은 어느 부하·장애 조건에서 한계에 이르는가?
 - **Alternative:** sync 처리, 큐잉, 제한 모드 중 어떤 대안을 고려할 수 있는가?
 - **Trade-off:** 응답 지연·중복 위험·비용·운영 복잡도 사이에서 무엇을 택하는가?
-- **Counterexample:** 재시도를 제거하거나 DB 용량을 늘리는 판단이 오히려 틀릴 조건은?
-- **Verification:** 장애 주입, 불변식, SLI와 대사로 어떤 증거를 얻을 것인가?
+- **Counterexample:** 재시도를 제거하거나 [[03_Resources/Technical/Dictionary/README#^db|DB]] 용량을 늘리는 판단이 오히려 틀릴 조건은?
+- **Verification:** 장애 주입, 불변식, [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 대사로 어떤 증거를 얻을 것인가?
 
 관련 품질 속성: [확장성](../Architecture%20Quality%20Attributes/Scalability.md), [신뢰성](../Architecture%20Quality%20Attributes/Reliability.md), [장애 내성](../Architecture%20Quality%20Attributes/Fault%20Tolerance.md), [복구 가능성](../Architecture%20Quality%20Attributes/Recoverability.md).

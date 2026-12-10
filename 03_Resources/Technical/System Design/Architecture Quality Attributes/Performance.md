@@ -8,11 +8,11 @@
 
 ## 2. 주요 측정 지표
 
-[p50](../../Dictionary/README.md#p50-p95-p99)/[p95](../../Dictionary/README.md#p50-p95-p99)/[p99](../../Dictionary/README.md#p50-p95-p99), 처리량, 오류율, 포화도, 리소스 사용량. SLI의 요청 집합과 측정 창을 고정한다.
+[[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p50]]/[[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p95]]/[[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p99]], 처리량, 오류율, [[03_Resources/Technical/Dictionary/README#^saturation|포화]]도, 리소스 사용량. [[03_Resources/Technical/Dictionary/README#^sli|SLI]]의 요청 집합과 측정 창을 고정한다.
 
 ## 3. 내부 동작 원리
 
-대기열과 자원 경쟁은 부하가 용량에 가까워질수록 대기시간을 비선형으로 키운다. 동기 fan-out은 느린 하위 서비스의 꼬리 지연을 전체 요청에 전달한다.
+대기열과 자원 경쟁은 부하가 용량에 가까워질수록 대기시간을 비선형으로 키운다. 동기 [[03_Resources/Technical/Dictionary/README#^fan-out|fan-out]]은 느린 하위 서비스의 꼬리 지연을 전체 요청에 전달한다.
 
 ## 4. 설계 전략과 대안
 
@@ -28,7 +28,7 @@
 
 ## 7. 실무 적용 사례
 
-큰 주문의 반복 조회에서 쿼리 수와 p95를 먼저 계측하고, 개선 전후 동일 요청군·데이터 분포인지 확인한다.
+큰 주문의 반복 조회에서 쿼리 수와 [[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p95]]를 먼저 계측하고, 개선 전후 동일 요청군·데이터 분포인지 확인한다.
 
 ## 8. 검증 방법
 
@@ -44,7 +44,7 @@
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 API가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?
