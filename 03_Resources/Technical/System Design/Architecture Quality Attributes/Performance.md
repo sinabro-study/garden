@@ -32,7 +32,7 @@
 
 ## 8. 검증 방법
 
-프로파일링과 부하 시험, flame graph/쿼리 계획, 분산 추적을 사용한다. 수치는 환경과 워크로드가 검증된 경우만 실측으로 기록한다.
+프로파일링과 부하 시험, [[03_Resources/Technical/Dictionary/README#^flame-graph|flame graph]]/쿼리 계획, 분산 추적을 사용한다. 수치는 환경과 워크로드가 검증된 경우만 실측으로 기록한다.
 
 ## 9. 설계 체크리스트
 
@@ -44,7 +44,7 @@
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. [[03_Resources/Technical/Dictionary/README#^spring-boot|Spring Boot]] 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, [[03_Resources/Technical/Dictionary/README#^mysql|MySQL]] 읽기 복제본 지연이 커지며 [[03_Resources/Technical/Dictionary/README#^redis|Redis]] 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

@@ -17,7 +17,7 @@
 | [Duplication](./Duplication.md) | 중복 |
 | [Loss](./Loss.md) | 유실 |
 | [Expiration](./Expiration.md) | 만료 |
-| [Saturation](./Saturation.md) | [[03_Resources/Technical/Dictionary/README#^saturation|포화]] |
+| [Saturation](./Saturation.md) | [[03_Resources/Technical/Dictionary/README#^saturation\|포화]] |
 | [Recovery](./Recovery.md) | 복구 |
 | [Change](./Change.md) | 변경 |
 

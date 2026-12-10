@@ -16,11 +16,11 @@
 
 ## 4. 설계 전략과 대안
 
-다중 [[03_Resources/Technical/Dictionary/README#^az|AZ]], 헬스체크와 트래픽 제외, 제한된 기능 모드, 복제와 자동 장애조치. 중요도에 따라 graceful degradation을 설계한다.
+다중 [[03_Resources/Technical/Dictionary/README#^az|AZ]], [[03_Resources/Technical/Dictionary/README#^health-check|헬스체크]]와 트래픽 제외, 제한된 기능 모드, 복제와 자동 장애조치. 중요도에 따라 [[03_Resources/Technical/Dictionary/README#^graceful-degradation|graceful degradation]]을 설계한다.
 
 ## 5. 기술적 한계 및 Trade-off
 
-중복 구성은 공통 원인 장애, 잘못된 헬스체크, 잘못된 데이터 전파를 제거하지 않는다. 장애조치는 데이터 손실·전환 지연을 가질 수 있다.
+중복 구성은 공통 원인 장애, 잘못된 [[03_Resources/Technical/Dictionary/README#^health-check|헬스체크]], 잘못된 데이터 전파를 제거하지 않는다. 장애조치는 데이터 손실·전환 지연을 가질 수 있다.
 
 ## 6. 다른 품질 속성과의 관계 및 충돌
 
@@ -32,7 +32,7 @@
 
 ## 8. 검증 방법
 
-사용자 관점 [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 합성 트랜잭션, 장애조치 연습으로 경로 전체를 확인한다. 구성 요소 ping만으로 [[03_Resources/Technical/Dictionary/README#^availability|가용성]]을 주장하지 않는다.
+사용자 관점 [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 합성 [[03_Resources/Technical/Dictionary/README#^transaction|트랜잭션]], 장애조치 연습으로 경로 전체를 확인한다. 구성 요소 ping만으로 [[03_Resources/Technical/Dictionary/README#^availability|가용성]]을 주장하지 않는다.
 
 ## 9. 설계 체크리스트
 
@@ -44,7 +44,7 @@
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. [[03_Resources/Technical/Dictionary/README#^spring-boot|Spring Boot]] 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, [[03_Resources/Technical/Dictionary/README#^mysql|MySQL]] 읽기 복제본 지연이 커지며 [[03_Resources/Technical/Dictionary/README#^redis|Redis]] 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

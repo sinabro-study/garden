@@ -12,11 +12,11 @@
 
 ## 3. 내부 동작 원리
 
-과도한 권한과 신뢰 경계 혼동은 침해의 영향 범위를 넓힌다. 비밀이 로그·trace·백업에 복제될 수도 있다.
+과도한 권한과 신뢰 경계 혼동은 침해의 [[03_Resources/Technical/Dictionary/README#^blast-radius|영향 범위]]를 넓힌다. 비밀이 로그·trace·백업에 복제될 수도 있다.
 
 ## 4. 설계 전략과 대안
 
-최소 권한 IAM, 인증/인가 분리, TLS/암호화, secret manager, 입력 검증, 감사 로그, 패치와 threat modeling.
+최소 권한 [[03_Resources/Technical/Dictionary/README#^iam|IAM]], 인증/인가 분리, [[03_Resources/Technical/Dictionary/README#^tls|TLS]]/암호화, secret manager, 입력 검증, 감사 로그, 패치와 [[03_Resources/Technical/Dictionary/README#^threat-modeling|threat modeling]].
 
 ## 5. 기술적 한계 및 Trade-off
 
@@ -28,7 +28,7 @@
 
 ## 7. 실무 적용 사례
 
-Spring [[03_Resources/Technical/Dictionary/README#^api|API]]에서 사용자·tenant scope를 데이터 조회 조건에 강제하고 배치 계정은 필요한 테이블/행위만 허용한다.
+Spring [[03_Resources/Technical/Dictionary/README#^api|API]]에서 사용자·[[03_Resources/Technical/Dictionary/README#^tenant|tenant]] scope를 데이터 조회 조건에 강제하고 배치 계정은 필요한 테이블/행위만 허용한다.
 
 ## 8. 검증 방법
 
@@ -44,7 +44,7 @@ Spring [[03_Resources/Technical/Dictionary/README#^api|API]]에서 사용자·te
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. [[03_Resources/Technical/Dictionary/README#^spring-boot|Spring Boot]] 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, [[03_Resources/Technical/Dictionary/README#^mysql|MySQL]] 읽기 복제본 지연이 커지며 [[03_Resources/Technical/Dictionary/README#^redis|Redis]] 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

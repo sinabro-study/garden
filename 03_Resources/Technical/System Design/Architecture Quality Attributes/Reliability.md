@@ -8,7 +8,7 @@
 
 ## 2. 주요 측정 지표
 
-업무 성공률, 데이터 불변식 위반률, 재처리율, 오류율, [[03_Resources/Technical/Dictionary/README#^slo|SLO]]. 비즈니스 결과와 기술 응답을 분리해 측정한다.
+업무 성공률, 데이터 [[03_Resources/Technical/Dictionary/README#^invariant|불변식]] 위반률, 재처리율, 오류율, [[03_Resources/Technical/Dictionary/README#^slo|SLO]]. 비즈니스 결과와 기술 응답을 분리해 측정한다.
 
 ## 3. 내부 동작 원리
 
@@ -16,11 +16,11 @@
 
 ## 4. 설계 전략과 대안
 
-[[03_Resources/Technical/Dictionary/README#^db|DB]] 제약조건, 트랜잭션 경계, 업무 멱등성, [[03_Resources/Technical/Dictionary/README#^outbox-pattern|Outbox]]/소비자 중복 제거, 재처리와 대사 작업을 사용한다.
+[[03_Resources/Technical/Dictionary/README#^db|DB]] 제약조건, [[03_Resources/Technical/Dictionary/README#^transaction|트랜잭션]] 경계, 업무 [[03_Resources/Technical/Dictionary/README#^idempotency|멱등성]], [[03_Resources/Technical/Dictionary/README#^outbox-pattern|Outbox]]/[[03_Resources/Technical/Dictionary/README#^consumer|소비자]] 중복 제거, 재처리와 [[03_Resources/Technical/Dictionary/README#^reconciliation|대사]] 작업을 사용한다.
 
 ## 5. 기술적 한계 및 Trade-off
 
-“정확히 한 번”은 보통 단일 경계 밖에서 end-to-end 보장이 아니다. 중복 제거 보존 기간, 외부 부작용, 보상 불가능 작업에 한계가 있다.
+“정확히 한 번”은 보통 단일 경계 밖에서 end-to-end 보장이 아니다. 중복 제거 보존 기간, 외부 [[03_Resources/Technical/Dictionary/README#^side-effect|부작용]], 보상 불가능 작업에 한계가 있다.
 
 ## 6. 다른 품질 속성과의 관계 및 충돌
 
@@ -28,11 +28,11 @@
 
 ## 7. 실무 적용 사례
 
-재고 차감 후 이벤트 발행 실패 때 원장과 downstream을 대사한다. 기존 멱등성·[[03_Resources/Technical/Dictionary/README#^outbox-pattern|Outbox]] 자료를 참고한다.
+재고 차감 후 이벤트 발행 실패 때 원장과 downstream을 [[03_Resources/Technical/Dictionary/README#^reconciliation|대사]]한다. 기존 [[03_Resources/Technical/Dictionary/README#^idempotency|멱등성]]·[[03_Resources/Technical/Dictionary/README#^outbox-pattern|Outbox]] 자료를 참고한다.
 
 ## 8. 검증 방법
 
-중복·재시도·프로세스 종료를 주입하고 불변식과 대사 결과를 검증한다. 성공률 지표의 분모를 고정한다.
+중복·재시도·프로세스 종료를 주입하고 [[03_Resources/Technical/Dictionary/README#^invariant|불변식]]과 [[03_Resources/Technical/Dictionary/README#^reconciliation|대사]] 결과를 검증한다. 성공률 지표의 분모를 고정한다.
 
 ## 9. 설계 체크리스트
 
@@ -44,7 +44,7 @@
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. [[03_Resources/Technical/Dictionary/README#^spring-boot|Spring Boot]] 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, [[03_Resources/Technical/Dictionary/README#^mysql|MySQL]] 읽기 복제본 지연이 커지며 [[03_Resources/Technical/Dictionary/README#^redis|Redis]] 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

@@ -16,7 +16,7 @@
 
 ## 4. 설계 전략과 대안
 
-태깅과 unit economics, autoscaling, 예약/spot 혼합, 저장 수명주기, 비용 한도와 알림, 용량 계획을 사용한다.
+태깅과 [[03_Resources/Technical/Dictionary/README#^unit-economics|unit economics]], [[03_Resources/Technical/Dictionary/README#^autoscaling|autoscaling]], 예약/[[03_Resources/Technical/Dictionary/README#^spot|spot]] 혼합, 저장 수명주기, 비용 한도와 알림, 용량 계획을 사용한다.
 
 ## 5. 기술적 한계 및 Trade-off
 
@@ -28,7 +28,7 @@
 
 ## 7. 실무 적용 사례
 
-이벤트 소비자 [[03_Resources/Technical/Dictionary/README#^scale-to-zero|scale-to-zero]]가 허용되는지, 재기동 지연이 처리 지연 목표를 위반하는지 계산한다.
+이벤트 [[03_Resources/Technical/Dictionary/README#^consumer|소비자]] [[03_Resources/Technical/Dictionary/README#^scale-to-zero|scale-to-zero]]가 허용되는지, 재기동 지연이 처리 지연 목표를 위반하는지 계산한다.
 
 ## 8. 검증 방법
 
@@ -44,7 +44,7 @@
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. [[03_Resources/Technical/Dictionary/README#^spring-boot|Spring Boot]] 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, [[03_Resources/Technical/Dictionary/README#^mysql|MySQL]] 읽기 복제본 지연이 커지며 [[03_Resources/Technical/Dictionary/README#^redis|Redis]] 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

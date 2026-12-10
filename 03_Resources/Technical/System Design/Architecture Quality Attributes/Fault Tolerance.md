@@ -8,19 +8,19 @@
 
 ## 2. 주요 측정 지표
 
-실패 격리 범위, [[03_Resources/Technical/Dictionary/README#^bulkhead|bulkhead]]별 [[03_Resources/Technical/Dictionary/README#^saturation|포화]]도, timeout 비율, 재시도율, 장애 전파 범위.
+실패 격리 범위, [[03_Resources/Technical/Dictionary/README#^bulkhead|bulkhead]]별 [[03_Resources/Technical/Dictionary/README#^saturation|포화]]도, [[03_Resources/Technical/Dictionary/README#^timeout|timeout]] 비율, 재시도율, 장애 전파 범위.
 
 ## 3. 내부 동작 원리
 
-느린 의존성에 요청을 계속 보내면 호출 스레드와 연결 풀이 고갈된다. 재시도는 원 부하를 증폭해 회복 중인 서비스에 부하를 더한다.
+느린 의존성에 요청을 계속 보내면 호출 스레드와 [[03_Resources/Technical/Dictionary/README#^connection-pool|연결 풀]]이 고갈된다. 재시도는 원 부하를 증폭해 회복 중인 서비스에 부하를 더한다.
 
 ## 4. 설계 전략과 대안
 
-deadline 기반 timeout, 제한된 지수 backoff+jitter, [[03_Resources/Technical/Dictionary/README#^circuit-breaker|circuit breaker]], [[03_Resources/Technical/Dictionary/README#^bulkhead|bulkhead]], rate limit, 큐 격리와 fallback을 적용한다.
+[[03_Resources/Technical/Dictionary/README#^deadline|deadline]] 기반 [[03_Resources/Technical/Dictionary/README#^timeout|timeout]], 제한된 지수 [[03_Resources/Technical/Dictionary/README#^backoff|backoff]]+[[03_Resources/Technical/Dictionary/README#^jitter|jitter]], [[03_Resources/Technical/Dictionary/README#^circuit-breaker|circuit breaker]], [[03_Resources/Technical/Dictionary/README#^bulkhead|bulkhead]], rate limit, 큐 격리와 [[03_Resources/Technical/Dictionary/README#^fallback|fallback]]을 적용한다.
 
 ## 5. 기술적 한계 및 Trade-off
 
-차단기는 오탐/회복 감지 지연이 있고 fallback은 오래되거나 불완전한 데이터를 반환할 수 있다. [[03_Resources/Technical/Dictionary/README#^retry-budget|retry budget]] 없이 재시도하면 증폭기다.
+차단기는 오탐/회복 감지 지연이 있고 [[03_Resources/Technical/Dictionary/README#^fallback|fallback]]은 오래되거나 불완전한 데이터를 반환할 수 있다. [[03_Resources/Technical/Dictionary/README#^retry-budget|retry budget]] 없이 재시도하면 증폭기다.
 
 ## 6. 다른 품질 속성과의 관계 및 충돌
 
@@ -28,7 +28,7 @@ deadline 기반 timeout, 제한된 지수 backoff+jitter, [[03_Resources/Technic
 
 ## 7. 실무 적용 사례
 
-추천 서비스 실패가 체크아웃 thread pool을 잠식하지 않도록 별도 풀과 제한 시간으로 격리한다.
+추천 서비스 실패가 체크아웃 [[03_Resources/Technical/Dictionary/README#^thread-pool|thread pool]]을 잠식하지 않도록 별도 풀과 제한 시간으로 격리한다.
 
 ## 8. 검증 방법
 
@@ -44,7 +44,7 @@ deadline 기반 timeout, 제한된 지수 backoff+jitter, [[03_Resources/Technic
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. [[03_Resources/Technical/Dictionary/README#^spring-boot|Spring Boot]] 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, [[03_Resources/Technical/Dictionary/README#^mysql|MySQL]] 읽기 복제본 지연이 커지며 [[03_Resources/Technical/Dictionary/README#^redis|Redis]] 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

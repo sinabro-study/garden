@@ -4,19 +4,19 @@
 
 ## 1. 개념 및 발생 조건
 
-[[03_Resources/Technical/Dictionary/README#^cpu|CPU]], 메모리, [[03_Resources/Technical/Dictionary/README#^db|DB]] connection, thread, Kafka consumer, network 등 유한 용량에 도달해 새 작업이 대기·거부되는 조건.
+[[03_Resources/Technical/Dictionary/README#^cpu|CPU]], 메모리, [[03_Resources/Technical/Dictionary/README#^db|DB]] connection, thread, [[03_Resources/Technical/Dictionary/README#^kafka|Kafka]] [[03_Resources/Technical/Dictionary/README#^consumer|consumer]], network 등 유한 용량에 도달해 새 작업이 대기·거부되는 조건.
 
 ## 2. 구체적인 실패 시나리오
 
-Spring 요청이 [[03_Resources/Technical/Dictionary/README#^db|DB]] connection pool을 모두 점유한다. 대기 요청이 Tomcat thread를 차지하고 health check도 지연돼 Kubernetes가 Pod를 재시작한다.
+Spring 요청이 [[03_Resources/Technical/Dictionary/README#^db|DB]] [[03_Resources/Technical/Dictionary/README#^connection-pool|connection pool]]을 모두 점유한다. 대기 요청이 Tomcat thread를 차지하고 [[03_Resources/Technical/Dictionary/README#^health-check|health check]]도 지연돼 [[03_Resources/Technical/Dictionary/README#^kubernetes|Kubernetes]]가 [[03_Resources/Technical/Dictionary/README#^pod|Pod]]를 재시작한다.
 
 ## 3. 근본 원인 및 발생 메커니즘
 
-풀 크기만 늘려 하위 [[03_Resources/Technical/Dictionary/README#^db|DB]] 한계를 초과, 무제한 큐/동시성, 느린 consumer, 메모리 누수.
+풀 크기만 늘려 하위 [[03_Resources/Technical/Dictionary/README#^db|DB]] 한계를 초과, 무제한 큐/동시성, 느린 [[03_Resources/Technical/Dictionary/README#^consumer|consumer]], 메모리 누수.
 
 ## 4. 시스템 및 비즈니스 영향
 
-[[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p99]] 급증, timeout 폭풍, 재시작 루프, 데이터 지연과 전체 서비스 불능이 발생한다.
+[[03_Resources/Technical/Dictionary/README#^p50-p95-p99|p99]] 급증, [[03_Resources/Technical/Dictionary/README#^timeout|timeout]] 폭풍, 재시작 루프, 데이터 지연과 전체 서비스 불능이 발생한다.
 
 ## 5. 사전 예방 전략
 
@@ -47,19 +47,19 @@ Spring 요청이 [[03_Resources/Technical/Dictionary/README#^db|DB]] connection 
 - [ ] 시작 조건과 영향 받는 요청·데이터 범위를 명시했는가?
 - [ ] 실패 감지와 사용자 영향 지표를 연결했는가?
 - [ ] 자동 재시도·복구가 중복이나 부하 증폭을 만들지 않는가?
-- [ ] 복구 후 대사·재처리·정상화 기준이 있는가?
+- [ ] 복구 후 [[03_Resources/Technical/Dictionary/README#^reconciliation|대사]]·재처리·정상화 기준이 있는가?
 - [ ] 이 실패가 다른 실패와 결합할 때의 순서를 검토했는가?
 
 ## 사고 훈련
 
-Spring Boot 주문 서비스는 MySQL과 Redis를 사용하고 주문 이벤트를 Kafka로 전달한다. 대규모 할인 배포 직후 [[03_Resources/Technical/Dictionary/README#^db|DB]] 연결 지연이 커지고 일부 클라이언트는 timeout 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
+[[03_Resources/Technical/Dictionary/README#^spring-boot|Spring Boot]] 주문 서비스는 [[03_Resources/Technical/Dictionary/README#^mysql|MySQL]]과 [[03_Resources/Technical/Dictionary/README#^redis|Redis]]를 사용하고 주문 이벤트를 [[03_Resources/Technical/Dictionary/README#^kafka|Kafka]]로 전달한다. 대규모 할인 배포 직후 [[03_Resources/Technical/Dictionary/README#^db|DB]] 연결 지연이 커지고 일부 클라이언트는 [[03_Resources/Technical/Dictionary/README#^timeout|timeout]] 후 같은 주문을 재전송한다. 아래 질문에 근거를 들어 답하라.
 
 - **Why:** 어떤 경계와 가정 때문에 첫 실패가 일어났는가?
-- **Mechanism:** timeout, 재시도, 풀 점유, 이벤트 발행은 어떤 순서로 상호작용하는가?
+- **Mechanism:** [[03_Resources/Technical/Dictionary/README#^timeout|timeout]], 재시도, 풀 점유, 이벤트 발행은 어떤 순서로 상호작용하는가?
 - **Limitation:** 예방책은 어느 부하·장애 조건에서 한계에 이르는가?
 - **Alternative:** sync 처리, 큐잉, 제한 모드 중 어떤 대안을 고려할 수 있는가?
 - **Trade-off:** 응답 지연·중복 위험·비용·운영 복잡도 사이에서 무엇을 택하는가?
 - **Counterexample:** 재시도를 제거하거나 [[03_Resources/Technical/Dictionary/README#^db|DB]] 용량을 늘리는 판단이 오히려 틀릴 조건은?
-- **Verification:** 장애 주입, 불변식, [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 대사로 어떤 증거를 얻을 것인가?
+- **Verification:** 장애 주입, [[03_Resources/Technical/Dictionary/README#^invariant|불변식]], [[03_Resources/Technical/Dictionary/README#^sli|SLI]]와 [[03_Resources/Technical/Dictionary/README#^reconciliation|대사]]로 어떤 증거를 얻을 것인가?
 
 관련 품질 속성: [확장성](../Architecture%20Quality%20Attributes/Scalability.md), [신뢰성](../Architecture%20Quality%20Attributes/Reliability.md), [장애 내성](../Architecture%20Quality%20Attributes/Fault%20Tolerance.md), [복구 가능성](../Architecture%20Quality%20Attributes/Recoverability.md).

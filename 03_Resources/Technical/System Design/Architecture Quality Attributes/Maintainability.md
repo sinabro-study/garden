@@ -16,7 +16,7 @@
 
 ## 4. 설계 전략과 대안
 
-모듈 경계, 명시적 계약, 자동화된 검증, 점진적 마이그레이션, ADR, 관측 가능한 배포를 선택한다.
+모듈 경계, 명시적 계약, 자동화된 검증, 점진적 마이그레이션, [[03_Resources/Technical/Dictionary/README#^adr|ADR]], 관측 가능한 배포를 선택한다.
 
 ## 5. 기술적 한계 및 Trade-off
 
@@ -32,7 +32,7 @@
 
 ## 8. 검증 방법
 
-변경 시 영향 모듈, 계약 테스트, 롤백 경로와 배포 리드타임을 리뷰한다.
+변경 시 영향 모듈, 계약 테스트, [[03_Resources/Technical/Dictionary/README#^rollback|롤백]] 경로와 배포 리드타임을 리뷰한다.
 
 ## 9. 설계 체크리스트
 
@@ -44,7 +44,7 @@
 
 ## 사고 훈련
 
-다음 상황을 가정해 답을 작성한다. Spring Boot 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, MySQL 읽기 복제본 지연이 커지며 Redis 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
+다음 상황을 가정해 답을 작성한다. [[03_Resources/Technical/Dictionary/README#^spring-boot|Spring Boot]] 주문 [[03_Resources/Technical/Dictionary/README#^api|API]]가 평소보다 10배의 요청을 받고, [[03_Resources/Technical/Dictionary/README#^mysql|MySQL]] 읽기 복제본 지연이 커지며 [[03_Resources/Technical/Dictionary/README#^redis|Redis]] 캐시 키 일부가 동시에 만료됐다. 팀은 한 달 내 비용을 20% 줄여야 한다. 어떤 데이터와 사용자 작업부터 보호할지 정하고, 다음 질문에 설계 근거를 답하라.
 
 - **Why:** 현상이 나타난 근본 원인은 무엇인가?
 - **Mechanism:** 요청 경로 내부에서 어떤 자원 경쟁과 데이터 흐름이 일어나는가?

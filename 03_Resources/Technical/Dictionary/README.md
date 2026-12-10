@@ -42,6 +42,78 @@
 
 유휴 시 애플리케이션 실행 용량을 0으로 줄이는 운영 방식. 비용을 줄일 수 있지만 다시 실행할 때 초기화 지연(cold start)이 생길 수 있다. ^scale-to-zero
 
+### timeout
+
+**Timeout / 타임아웃**
+
+작업이나 응답을 기다리는 최대 시간. 호출자가 대기를 끝내더라도 서버의 작업이나 부작용이 자동 취소되는 것은 아니다. ^timeout
+
+### deadline
+
+**Deadline / 데드라인**
+
+요청이 완료되어야 하는 절대 시각 또는 전체 시간 한도. 하위 호출은 남은 시간 안에서 실행되도록 제한한다. ^deadline
+
+### backoff
+
+**Backoff / 백오프**
+
+실패 후 재시도 사이의 대기시간을 늘려 부하 집중을 줄이는 방식. 지수 백오프는 시도 횟수에 따라 대기시간을 지수적으로 늘린다. ^backoff
+
+### jitter
+
+**Jitter / 지터**
+
+재시도나 갱신 시점에 무작위 편차를 주어 여러 클라이언트의 동시 실행을 분산하는 방식. ^jitter
+
+### connection pool
+
+**Connection pool / 연결 풀**
+
+미리 생성한 데이터베이스·네트워크 연결을 재사용하는 자원 집합. 연결 수와 획득 대기시간에 상한을 둔다. ^connection-pool
+
+### thread pool
+
+**Thread pool / 스레드 풀**
+
+작업을 실행할 스레드를 재사용하는 자원 집합. 실행 스레드와 대기열이 차면 요청이 대기하거나 거부된다. ^thread-pool
+
+### fallback
+
+**Fallback / 폴백**
+
+주 경로가 실패했을 때 대체 결과나 제한된 기능을 제공하는 경로. 오래된 데이터 등 대체 결과의 업무 허용 범위를 정해야 한다. ^fallback
+
+### stateless
+
+**Stateless / 무상태**
+
+후속 요청 처리에 필요한 세션 상태를 특정 애플리케이션 인스턴스의 로컬 메모리에 의존하지 않는 특성. ^stateless
+
+### side effect
+
+**Side effect / 부작용**
+
+반환값 외에 외부 상태를 변경하는 효과. 결제 실행, 데이터 저장, 메시지 발행 등이 해당한다. ^side-effect
+
+### spring boot
+
+**Spring Boot**
+
+Spring 기반 애플리케이션을 자동 설정과 실행 환경 구성으로 개발·운영하도록 돕는 Java 생태계 프레임워크. ^spring-boot
+
+### flame graph
+
+**Flame graph / 플레임 그래프**
+
+스택 표본을 누적해 어떤 호출 경로가 자원을 많이 사용하는지 보여주는 시각화. 가로 폭은 보통 표본 비중을 나타내며 시간 순서를 뜻하지 않는다. ^flame-graph
+
+### tenant
+
+**Tenant / 테넌트**
+
+공유 서비스에서 데이터와 권한을 분리해 관리하는 고객 또는 조직 단위. ^tenant
+
 
 ## Distributed Systems
 
@@ -125,6 +197,96 @@
 
 복제 지연이나 캐시 갱신 지연 때문에 최신 쓰기보다 이전 상태를 반환하는 읽기. 허용 여부와 허용 시간을 업무별로 정한다. ^stale-read
 
+### idempotency
+
+**Idempotency / 멱등성**
+
+같은 논리 작업을 여러 번 수행해도 업무 상태에 한 번 수행한 것과 같은 효과를 내는 성질. 멱등성 키는 이를 구현하는 수단 중 하나다. ^idempotency
+
+### dual write
+
+**Dual write / 이중 쓰기**
+
+하나의 업무에서 서로 다른 저장소나 시스템에 각각 쓰는 방식. 두 쓰기가 원자적이지 않으면 일부만 성공할 수 있다. ^dual-write
+
+### ack
+
+**ACK / ack**
+
+수신 또는 처리를 확인하는 응답. 수신·영속화·업무 처리 중 어느 시점의 확인인지에 따라 보장 범위가 달라진다. ^ack
+
+### offset
+
+**Offset / 오프셋**
+
+로그나 파티션 안의 레코드 위치. 소비자 offset 커밋은 처리 진척 기록이며 외부 DB 트랜잭션과 자동으로 원자적이지 않다. ^offset
+
+### producer
+
+**Producer / 생산자**
+
+이벤트나 메시지를 생성해 브로커 등에 전달하는 구성 요소. ^producer
+
+### consumer
+
+**Consumer / 소비자**
+
+메시지를 읽고 업무 처리를 실행하는 구성 요소. 재전달과 재시작을 고려해 처리 결과를 관리한다. ^consumer
+
+### partition
+
+**Partition / 파티션**
+
+데이터나 이벤트 로그를 분할한 단위. Kafka의 순서 보장은 파티션 단위이며 서로 다른 파티션의 전역 순서는 보장하지 않는다. ^partition
+
+### partition key
+
+**Partition key / 파티션 키**
+
+데이터나 메시지를 어느 파티션에 배치할지 결정하는 키. 같은 업무 단위의 순서와 부하 분산에 영향을 준다. ^partition-key
+
+### consumer lag
+
+**Consumer lag / 소비 지연**
+
+생산 진척과 소비 진척 사이의 차이. 레코드 수 또는 시간으로 나타내며 단위를 명시해야 한다. ^consumer-lag
+
+### aggregate
+
+**Aggregate / 애그리거트**
+
+일관된 업무 규칙과 변경 경계를 갖는 도메인 객체 묶음. aggregate key는 해당 업무 단위를 식별하는 키다. ^aggregate
+
+### key skew
+
+**Key skew / 키 편중**
+
+특정 키나 파티션에 데이터 또는 트래픽이 불균등하게 집중되는 현상. ^key-skew
+
+### linearizability
+
+**Linearizability / 선형화 가능성**
+
+각 연산이 호출과 응답 사이 한 순간에 실행된 것처럼 보이고 실제 시간상의 선후관계를 보존하는 일관성 보장. ^linearizability
+
+### eventual consistency
+
+**Eventual consistency / 최종 일관성**
+
+추가 변경이 없고 전달·병합이 진행된다는 조건에서 복제 상태가 결국 수렴하는 모델. 그 자체로 수렴 시간 상한을 정하지 않는다. ^eventual-consistency
+
+### network partition
+
+**Network partition / 네트워크 분할**
+
+노드가 살아 있어도 네트워크 문제로 일부 노드 집합 사이의 통신이 끊기는 조건. ^network-partition
+
+### kafka
+
+**Kafka**
+
+이벤트를 파티션 로그에 저장하고 생산자와 소비자가 비동기로 교환하도록 하는 분산 이벤트 스트리밍 플랫폼. ^kafka
+
 
 ## External Contracts & Protocols
 
@@ -148,6 +310,18 @@
 
 생산자와 소비자의 서로 다른 메시지·데이터 스키마 버전이 함께 동작할 수 있는 정도. 호환 기준은 추가·삭제·필수 필드 변경 등 규칙으로 명시한다. ^schema-compatibility
 
+### iam
+
+**IAM (Identity and Access Management)**
+
+주체의 신원을 확인하고 어떤 자원에 어떤 작업을 허용할지 관리하는 체계. 인증과 인가는 구분해 설계한다. ^iam
+
+### tls
+
+**TLS (Transport Layer Security)**
+
+통신 상대의 인증과 전송 데이터의 기밀성·무결성을 제공하는 보안 프로토콜. 저장 데이터 암호화와는 별도다. ^tls
+
 
 ## Data & Storage
 
@@ -170,6 +344,90 @@
 **TTL (Time To Live)**
 
 데이터·키·세션의 유효기간 또는 보관기간을 제한하는 설정. 만료 시점과 실제 삭제 시점은 구현에 따라 다를 수 있다. ^ttl
+
+### transaction
+
+**Transaction / 트랜잭션**
+
+여러 데이터 연산을 하나의 논리 작업으로 묶는 경계. 원자성·격리 등 실제 보장은 저장소와 설정에 따라 결정된다. ^transaction
+
+### isolation level
+
+**Isolation level / 격리수준**
+
+동시 트랜잭션 사이에서 어떤 변경과 읽기를 허용할지 정하는 수준. DB별 구현 차이를 확인해야 한다. ^isolation-level
+
+### invariant
+
+**Invariant / 불변식**
+
+허용되는 모든 업무 상태에서 유지되어야 하는 조건. 예를 들어 재고가 음수가 되지 않는 규칙이다. ^invariant
+
+### deadlock
+
+**Deadlock / 교착 상태**
+
+여러 작업이 서로가 보유한 자원을 기다리는 순환을 형성해 진행하지 못하는 상태. ^deadlock
+
+### lost update
+
+**Lost update / 갱신 유실**
+
+동시에 읽은 과거 상태를 기반으로 각각 갱신하면서 한 작업의 변경이 다른 작업에 덮여 사라지는 현상. ^lost-update
+
+### optimistic lock
+
+**Optimistic locking / 낙관적 락**
+
+충돌이 드물다고 보고 갱신 시 버전 등 조건을 검사해 경쟁 변경을 감지하는 방식. 충돌 처리와 재시도가 필요하다. ^optimistic-lock
+
+### pessimistic lock
+
+**Pessimistic locking / 비관적 락**
+
+데이터를 변경하기 전 잠금을 획득해 경쟁 작업을 대기시키는 방식. 잠금 대기와 교착 비용이 있다. ^pessimistic-lock
+
+### sharding
+
+**Sharding / 샤딩**
+
+데이터를 키나 범위에 따라 여러 독립 저장 단위로 나누는 방식. 교차 샤드 조회·트랜잭션과 재분배 비용이 생긴다. ^sharding
+
+### cache stampede
+
+**Cache stampede / 캐시 스탬피드**
+
+캐시 만료나 누락 직후 여러 요청이 원본 데이터를 동시에 재생성해 하위 저장소에 부하가 집중되는 현상. ^cache-stampede
+
+### stale while revalidate
+
+**Stale-while-revalidate**
+
+오래된 캐시 값을 허용 범위 안에서 반환하면서 백그라운드에서 값을 갱신하는 방식. ^stale-while-revalidate
+
+### request coalescing
+
+**Request coalescing**
+
+동일 데이터를 위한 여러 동시 요청을 하나의 실제 조회나 갱신 작업으로 합치는 방식. ^request-coalescing
+
+### reconciliation
+
+**Reconciliation / 대사**
+
+원장·이벤트·외부 처리 결과 등을 비교해 누락과 불일치를 찾아내는 작업. 탐지 뒤 보정 절차를 별도로 정한다. ^reconciliation
+
+### mysql
+
+**MySQL**
+
+트랜잭션과 SQL을 지원하는 관계형 데이터베이스 시스템. 문서의 잠금·MVCC 사례는 주로 InnoDB를 전제로 한다. ^mysql
+
+### redis
+
+**Redis**
+
+메모리 중심의 데이터 구조 저장소. 캐시·세션 등에 사용하며 내구성과 복제 보장은 운영 설정에 따라 다르다. ^redis
 
 
 ## Infrastructure & Cloud
@@ -199,6 +457,54 @@
 **SPOF (Single Point of Failure)**
 
 단일 구성 요소의 장애만으로 서비스 또는 핵심 기능이 중단되는 구조적 지점. 구성 요소 복제만으로 공통 원인 장애까지 제거되지는 않는다. ^spof
+
+### autoscaling
+
+**Autoscaling / 자동 확장**
+
+지표나 일정에 따라 실행 용량을 자동 조절하는 운영 방식. 감지·기동 지연과 하위 자원 상한을 고려한다. ^autoscaling
+
+### scale up
+
+**Scale-up / 수직 확장**
+
+인스턴스 하나의 CPU·메모리 등 자원 크기를 늘리는 확장 방식. ^scale-up
+
+### kubernetes
+
+**Kubernetes**
+
+컨테이너 워크로드의 배치·실행·확장·복구를 관리하는 오케스트레이션 플랫폼. ^kubernetes
+
+### pod
+
+**Pod**
+
+Kubernetes에서 함께 배치되고 네트워크·저장 자원을 공유할 수 있는 하나 이상의 컨테이너 실행 단위. ^pod
+
+### health check
+
+**Health check / 헬스체크**
+
+구성 요소의 동작 상태를 확인하는 검사. 프로세스 생존과 사용자 요청 처리 가능 여부를 구분해야 한다. ^health-check
+
+### readiness
+
+**Readiness / 준비 상태**
+
+인스턴스가 새 요청을 받을 준비가 됐는지 나타내는 상태. 준비 실패 시 트래픽 제외와 프로세스 재시작은 별도 동작이다. ^readiness
+
+### quota
+
+**Quota / 할당량**
+
+계정·서비스·고객 등 단위로 허용된 자원 또는 요청의 최대 한도. ^quota
+
+### spot
+
+**Spot / 스팟 용량**
+
+공급자의 여유 자원을 중단 가능 조건으로 사용하는 용량 방식. 중단과 재시작을 처리하도록 설계한다. ^spot
 
 
 ## Reliability, Observability & Operations
@@ -276,6 +582,102 @@ CPU·메모리·연결 풀·큐 등 유한한 자원이 용량에 가까워져 �
 **USE method**
 
 자원별 Utilization(사용률), Saturation(대기·포화), Errors(오류)를 확인하는 관측 방법. ^use-method
+
+### cardinality
+
+**Cardinality / 카디널리티**
+
+지표 라벨 등의 고유 값 또는 조합의 수. 값 종류가 많을수록 시계열 수와 저장·조회 비용이 증가할 수 있다. ^cardinality
+
+### correlation id
+
+**Correlation ID / 상관관계 ID**
+
+여러 로그·요청·처리 단계가 같은 업무 흐름에 속함을 연결하는 식별자. ^correlation-id
+
+### opentelemetry
+
+**OpenTelemetry**
+
+로그·메트릭·트레이스 등 관측 데이터를 계측·수집·전달하기 위한 API·도구·규격의 모음. ^opentelemetry
+
+### context propagation
+
+**Context propagation / 컨텍스트 전파**
+
+요청이 서비스나 비동기 경계를 지날 때 trace 식별자 등 실행 맥락을 다음 단계에 전달하는 방식. ^context-propagation
+
+### adr
+
+**ADR (Architecture Decision Record)**
+
+아키텍처 결정의 배경·대안·선택 이유·결과를 남기는 기록. ^adr
+
+### canary
+
+**Canary deployment / 카나리 배포**
+
+일부 트래픽에 새 버전을 먼저 적용하고 품질을 확인한 뒤 적용 범위를 늘리는 배포 방식. ^canary
+
+### blue green
+
+**Blue-green deployment / 블루그린 배포**
+
+구버전과 신버전 실행 환경을 별도로 준비한 뒤 트래픽을 전환하는 배포 방식. ^blue-green
+
+### feature flag
+
+**Feature flag / 기능 플래그**
+
+배포와 별개로 기능의 활성화 범위나 동작을 설정으로 제어하는 장치. ^feature-flag
+
+### rollback
+
+**Rollback / 롤백**
+
+문제 발생 시 코드·설정 등을 이전 상태로 되돌리는 대응. 이미 변경된 데이터나 외부 부작용은 별도 복구가 필요할 수 있다. ^rollback
+
+### roll forward
+
+**Roll-forward**
+
+문제를 수정한 새 버전이나 후속 변경을 적용해 정상 상태로 진행하는 대응. ^roll-forward
+
+### runbook
+
+**Runbook / 런북**
+
+운영 작업이나 장애 대응의 실행 순서·판단 조건·확인 방법을 기록한 절차서. ^runbook
+
+### blast radius
+
+**Blast radius / 영향 범위**
+
+한 장애나 침해가 영향을 줄 수 있는 사용자·데이터·서비스의 범위. ^blast-radius
+
+### graceful degradation
+
+**Graceful degradation / 점진적 기능 축소**
+
+일부 의존성이나 용량이 부족할 때 선택 기능의 품질을 낮추거나 생략해 핵심 기능을 유지하는 전략. ^graceful-degradation
+
+### load shedding
+
+**Load shedding / 부하 차단**
+
+시스템 보호를 위해 처리할 수 없는 요청이나 우선순위가 낮은 작업을 의도적으로 거부하거나 폐기하는 전략. ^load-shedding
+
+### unit economics
+
+**Unit economics / 단위 경제성**
+
+주문·성공 요청 등 가치 단위별 수익과 비용을 비교하는 관점. ^unit-economics
+
+### threat modeling
+
+**Threat modeling / 위협 모델링**
+
+보호 대상과 신뢰 경계를 식별하고 가능한 공격 경로·영향·대응책을 체계적으로 검토하는 활동. ^threat-modeling
 
 
 ## 설계 문서
