@@ -26,6 +26,8 @@
 | 2026-12-09 | Studied (완료, 일관성 정의의 정밀도는 추후 검토). Linearizability는 각 연산을 호출~응답 구간 안의 한 시점에 배치하고 실시간 선후관계를 보존하며, Sequential Consistency는 각 클라이언트의 프로그램 순서를 보존하는 단일 전체 순서를 요구한다. Eventual Consistency는 추가 쓰기가 없고 복제·충돌 해결이 진행되면 결국 수렴하지만 수렴 시한이나 최신 읽기를 보장하지 않는다. | 최종 퀴즈: (1) A: 세 모델 모두 불허—완료된 W(1) 뒤 R→0은 선형화 가능성과 순차 일관성에 위배되며, 유한 수렴 가정의 eventual consistency와도 양립하지 않음. (2) B: A의 W와 겹치는 R→0은 linearizability·sequential consistency에서 허용 가능. Eventual consistency도 허용. (3) C: 자신의 W 완료 뒤 R→0은 linearizability·sequential consistency에서 불허; eventual consistency는 수렴 전 stale read를 허용. (4) D: 완료된 R→1 뒤 같은 클라이언트의 R→0은 linearizability와 sequential consistency에서 불허(단조 읽기도 위반), eventual consistency는 중간 역행을 허용. 네트워크 분할 설계: Region B는 상품 조회를 우선 제공해 기존 Replica의 가용성을 유지한다. 다만 데이터가 오래됐을 수 있음을 감수한다. 구매 요청은 write이므로 Primary가 있는 Region A로 보내며, 분할로 도달할 수 없으면 실패 처리한다. 재고가 남아 보여도 구매하지 못하는 UX는 나쁘지만, stale 재고에 기반해 접수한 구매를 나중에 처리하는 것보다 낫다고 판단했다. 장애 지역을 앱 인스턴스 위치만으로 추정하지 말고 Region A 호출 실패/Circuit Breaker 신호로 관측하되, 최종 구매 가능 여부는 서버가 권위 있게 판정한다. 연결 복구 후 상품별 버전을 비교해 낮은 쪽을 높은 버전에 맞추고, 누락 상품만 보충한다. Replica 지연 해소를 기다리느라 Primary 복구 뒤 구매까지 계속 막지는 않는다. 구매 직후 최소 버전 읽기와 DB atomic update 설계 논의도 진행했으며 실제 구현은 검증하지 않음. | 일관성 정의의 정확성, 특히 Sequential Consistency 설명 및 Eventual Consistency의 전제·범위는 추후 재검토. 네트워크 분할 중 가용성·구매 정책의 사용자 경험과 장애 판정 구현을 추가 검토 |
 | 2026-12-10 | 장애 격리, 공유 자원, Bulkhead, Little's Law, Timeout과 취소, Retry 증폭, Circuit Breaker, 분산 Rate Limiter, Quota Leasing | H: 최대 100대 기준 12 RPS 정적 fallback 선택; 가용성 희생과 혼재 모드·롤링 배포·burst 위험 검토. Bulkhead 50개 및 2초 응답에서 25 RPS 정답. HALF_OPEN 20대 × 5 = 100건 교정 후 정답; 시험 호출 자체 생성 오개념은 설명으로 교정. 여섯 개념 정의 재정리 완료. 실제 구현 미검증 | HALF_OPEN은 실제 유입 요청을 허용한다는 점 독립 재검증; fallback 전환 안전성 및 실제 부하 테스트 추후 검증 |
 
+| 2026-12-11 | ROI, TCO, 기회비용, 민감도 분석, 정보의 가치, 기대 손실, Risk Appetite/Capacity, 수요 조절과 비즈니스 제약 | 이벤트 투자 기간·공헌이익률·외부 처리량 제약을 식별하고 판매 회차 분리 및 사전 검증 대안 제시. 최대 대기 5분 기준 최소 6,667 RPS 정답; Queue 적재량과 소진 시간은 교정. TCO 계산 정답, 기회비용은 순편익 기준으로 교정, 민감도 분석은 추가 설명 후 변수 변경의 의미를 재진술. 정보 획득 비용과 기대 손실 감소 비교 및 위험 감수 수준 설명 완료. 실제 실험 미수행 | 기회비용 순편익 계산과 민감도 분석 임계점 독립 재검증; ROI 및 정보 가치 가정의 근거 검토 |
+
 ## 학습 상태
 
 자료 발행과 학습 상태는 별개입니다. Published: 자료 발행, In Progress: 학습 진행 중, Studied: 학습 완료·일부 검증 보류, Verified: 학습 및 계획된 이해도 검증 완료. 실습 생략 여부는 회고에 명시합니다. 새 발행 자료에 별도 학습 상태가 없으면 Published로 간주합니다.
@@ -36,4 +38,4 @@
 | 2026-12-08 | Verified | 이론 검증 완료; 실제 성능 측정은 추후 JMH 학습에서 진행 |
 | 2026-12-09 | Studied | 완료; 일관성 정의의 정밀도와 Sequential Consistency 설명을 추후 재검토 |
 | 2026-12-10 | Studied | 학습 완료; HALF_OPEN 시험 호출 동작 독립 재검증 및 구현 검증 보류 |
-| 2026-12-11 | Published | 학습 시작 전 |
+| 2026-12-11 | Studied | 학습 완료; 기회비용 및 민감도 분석 독립 재검증 보류 |
