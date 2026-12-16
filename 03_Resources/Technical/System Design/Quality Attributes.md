@@ -72,6 +72,9 @@
 - **발생 가능한 문제** · 평시 인프라 비용을 줄였지만 피크 요청 손실과 운영 대응 비용이 더 크게 증가한다.
 - **관련 기술 용어** · [[03_Resources/Technical/Dictionary/Unit Economics|Unit Economics]], [[03_Resources/Technical/Dictionary/자동 확장|자동 확장]], [[03_Resources/Technical/Dictionary/용량 계획|용량 계획]]
 
+- **투자 대안 비교** · [[03_Resources/Technical/Dictionary/ROI|ROI]], [[03_Resources/Technical/Dictionary/TCO|TCO]], [[03_Resources/Technical/Dictionary/Opportunity Cost|Opportunity Cost]], [[03_Resources/Technical/Dictionary/Sensitivity Analysis|Sensitivity Analysis]], [[03_Resources/Technical/Dictionary/Value of Information|Value of Information]], [[03_Resources/Technical/Dictionary/Expected Loss|Expected Loss]], [[03_Resources/Technical/Dictionary/Risk Appetite|Risk Appetite]].
+
+
 ## 보안 (Security)
 
 - **원칙** · 보호 대상을 식별하고 신뢰 경계마다 주체가 허가받은 작업만 수행하도록 해야 한다.

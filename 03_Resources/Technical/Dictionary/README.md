@@ -96,3 +96,19 @@
 | [[03_Resources/Technical/Dictionary/불변식\|불변식]] |
 | [[03_Resources/Technical/Dictionary/신뢰성\|신뢰성]] |
 | [[03_Resources/Technical/Dictionary/트랜잭션\|트랜잭션]] |
+
+## 투자와 위험 의사결정
+
+```mermaid
+flowchart TD
+A["경제성 분석"] --> B["불확실성 분석"] --> C["불확실성 감소"] --> D["위험 판단 및 대응"] --> E["의사결정과 실행"]
+E --> F["실제 결과 측정"]
+F -->|전제 변화 또는 목표 미달| B
+```
+
+| 단계 | 핵심 질문 | 용어 |
+| --- | --- | --- |
+| 경제성 분석 (Economic Analysis) | 투자할 가치가 있는가? | [[03_Resources/Technical/Dictionary/ROI\|ROI]], [[03_Resources/Technical/Dictionary/TCO\|TCO]], [[03_Resources/Technical/Dictionary/Opportunity Cost\|Opportunity Cost]] |
+| 불확실성 분석 (Uncertainty Analysis) | 어떤 변수와 상황에서 결정이 바뀌는가? | [[03_Resources/Technical/Dictionary/Sensitivity Analysis\|Sensitivity Analysis]], [[03_Resources/Technical/Dictionary/Scenario Analysis\|Scenario Analysis]], [[03_Resources/Technical/Dictionary/Expected Loss\|Expected Loss]], [[03_Resources/Technical/Dictionary/Worst-case Analysis\|Worst-case Analysis]] |
+| 불확실성 감소 (Uncertainty Reduction) | 어떤 정보를 더 얻고 어떻게 검증할 것인가? | [[03_Resources/Technical/Dictionary/Value of Information\|Value of Information]], [[03_Resources/Technical/Dictionary/PoC\|PoC]], [[03_Resources/Technical/Dictionary/Prototype\|Prototype]], [[03_Resources/Technical/Dictionary/Experiment\|Experiment]], [[03_Resources/Technical/Dictionary/Benchmark\|Benchmark]], [[03_Resources/Technical/Dictionary/부하 시험과 지연 백분위수\|Load Test]], [[03_Resources/Technical/Dictionary/Data Analysis\|Data Analysis]] |
+| 위험 판단 및 대응 (Risk Evaluation & Treatment) | 남은 위험을 감당할 수 있으며 어떻게 대응할 것인가? | [[03_Resources/Technical/Dictionary/Risk Capacity\|Risk Capacity]], [[03_Resources/Technical/Dictionary/Risk Appetite\|Risk Appetite]], [[03_Resources/Technical/Dictionary/Risk Tolerance\|Risk Tolerance]], [[03_Resources/Technical/Dictionary/Risk Mitigation\|Risk Mitigation]], [[03_Resources/Technical/Dictionary/Risk Acceptance\|Risk Acceptance]], [[03_Resources/Technical/Dictionary/Risk Avoidance\|Risk Avoidance]], [[03_Resources/Technical/Dictionary/Risk Transfer\|Risk Transfer]] |
