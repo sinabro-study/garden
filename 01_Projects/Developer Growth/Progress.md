@@ -16,6 +16,7 @@
 | 2026-12-14 | CS · 알고리즘 | [두 스택 큐와 분할 상환 분석의 증명](Daily/2026/12/2026-12-14.md) |
 | 2026-12-15 | CS · 시스템 원리 | [Cache Coherence, False Sharing과 JVM 경합 측정](Daily/2026/12/2026-12-15.md) |
 | 2026-12-16 | 분산 시스템 | [복제와 Quorum: 장애 이후에도 보존되는 쓰기](Daily/2026/12/2026-12-16.md) |
+| 2026-12-17 | 아키텍처 | [과부하 제어: Backpressure, Load Shedding과 Deadline Budget](Daily/2026/12/2026-12-17.md) |
 
 ## 학습 회고
 
