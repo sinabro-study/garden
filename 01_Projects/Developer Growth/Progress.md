@@ -40,6 +40,8 @@
 
 | 2026-12-15 | MESI, True/False Sharing, Volatile, 원자성, AtomicLong/LongAdder, CAS Retry Loop, 성능 가설 검증 | MESI 상태·Lost Update·CAS 비용 55회/실패 45회/O(N²) 독립 정답. CAS 쿠폰 구현 교정 후 코드 리뷰 통과(컴파일·동시성 테스트 미확인). Apple M3 Pro, sysctl Cache Line 128B 확인. 학습자 실행 보고: gap 0/1/8/16 중앙값 7.256/7.065/3.650/2.813ms; gap 0~32 추가 측정에서 비단조 분포 관측. 최종 분포 p50 6.991/7.011/2.853/2.759ms, 표본 수 미확인(p95=p99=max). 배열 정렬·코어 배치 및 인과관계 미검증. 모니터링 LongAdder, 제한 판단 Sliding Window Log+Lock 선택 정답; CAS와 시간 범위 불변식 구분 완료 | 표본 수·배열 배치·코어 배치 확인, JMH 재검증, CAS 동시성 테스트, 허용 결정과 실제 호출 시점 차이 검토 |
 
+| 2026-12-16 | 비동기 복제와 ACK·내구성 구분, Quorum 교집합·가용성, Single Leader, Lost Update, Commit, Term, Split Brain | INCR의 원자성과 장애 후 복제 유실 구분 정답. 교집합 판정과 읽기 중심 정책 선택 통과; 최대 허용 장애 수는 설명 후 N−W 계산 독립 정답. 동시 쓰기의 버전 충돌, 미커밋 쓰기와 커밋 보존의 차이, 2:3 네트워크 분할에서 쓰기·선출 가능 여부 및 상위 Term 확인 후 Follower 전환 정답. 동일 Term 과반수 교집합과 1회 투표 조건은 설명으로 보완. Daily B의 실제 호출 경계 및 C의 epoch·테스트 설계는 별도 검증하지 않았으며 실습 미수행 | Quorum 교집합만으로 선형화 가능성이 보장되지 않는 이유, Raft 로그·커밋·선출 규칙, 실제 호출 기준 cooldown과 fencing 테스트를 추후 검증 |
+
 ## 학습 상태
 
 자료 발행과 학습 상태는 별개입니다. Published: 자료 발행, In Progress: 학습 진행 중, Studied: 학습 완료·일부 검증 보류, Verified: 학습 및 계획된 이해도 검증 완료. 실습 생략 여부는 회고에 명시합니다. 새 발행 자료에 별도 학습 상태가 없으면 Published로 간주합니다.
@@ -55,3 +57,4 @@
 | 2026-12-13 | Studied | 1주차 7/7 학습 완료; 분할 상환·경제성·자원 계산 추가 복습 및 실제 분산 검증 보류 |
 | 2026-12-14 | Studied | 2주차 Day 1 학습 완료; 코드 리뷰 및 FIFO 추적 통과, 분할 상환 독립 증명과 실제 테스트·성능 측정 보류 |
 | 2026-12-15 | Studied | 2주차 Day 2 완료; JVM 탐색 실험 수행, 인과관계 및 CAS 테스트 추가 검증 필요 |
+| 2026-12-16 | Studied | 복제·Quorum 및 Leader 선출 기본 학습 완료; Daily B/C 및 Raft 세부 검증 보류 |
