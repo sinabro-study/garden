@@ -19,6 +19,7 @@
 | 2026-12-17 | 아키텍처 | [과부하 제어: Backpressure, Load Shedding과 Deadline Budget](Daily/2026/12/2026-12-17.md) |
 | 2026-12-18 | Product & Business | [Error Budget과 기술 투자 우선순위](Daily/2026/12/2026-12-18.md) |
 | 2026-12-20 | 복습 | [2주차 종합 복습: 비용, 정합성, 처리량과 기술 의사결정](Daily/2026/12/2026-12-20.md) |
+| 2026-12-21 | CS · 알고리즘 | [Heap, Priority Queue와 Deadline Scheduling](Daily/2026/12/2026-12-21.md) |
 
 ## 학습 회고
 
