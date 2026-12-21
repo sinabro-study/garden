@@ -44,6 +44,8 @@
 
 | 2026-12-16 | 비동기 복제와 ACK·내구성 구분, Quorum 교집합·가용성, Single Leader, Lost Update, Commit, Term, Split Brain | INCR의 원자성과 장애 후 복제 유실 구분 정답. 교집합 판정과 읽기 중심 정책 선택 통과; 최대 허용 장애 수는 설명 후 N−W 계산 독립 정답. 동시 쓰기의 버전 충돌, 미커밋 쓰기와 커밋 보존의 차이, 2:3 네트워크 분할에서 쓰기·선출 가능 여부 및 상위 Term 확인 후 Follower 전환 정답. 동일 Term 과반수 교집합과 1회 투표 조건은 설명으로 보완. Daily B의 실제 호출 경계 및 C의 epoch·테스트 설계는 별도 검증하지 않았으며 실습 미수행 | Quorum 교집합만으로 선형화 가능성이 보장되지 않는 이유, Raft 로그·커밋·선출 규칙, 실제 호출 기준 cooldown과 fencing 테스트를 추후 검증 |
 
+| 2026-12-17 | Backpressure, Load Shedding, Bounded Queue, Deadline Budget, Bulkhead, 기능별 admission, 복구 ramp-up 및 Retry Budget | Queue 포화·거부·소진·개별 대기 시간 계산 교정 후 추가 문제 통과; 처리율 기반 대기열 용량은 일부 교정. Kotlin ArrayBlockingQueue 기반 접수와 소비 설계 및 Deadline 검증·예외 처리 코드 리뷰 진행. 포화·만료·예외·동시 접수 테스트 시나리오 확인, 실제 테스트 코드 실행 및 가짜 시계·장벽 검증 보류. 기능별 결제 우선 제한과 HPA 반례 독립 정답; 자원 격리와 점진적 복구는 설명 보완. 재시도 100 RPS 상한 정답, 결과 미확정과 동일 멱등키 및 p99 지표는 추가 설명으로 보완 | Queue 계산 독립 재검증, 가짜 시계 기반 만료 테스트와 동시 접수 테스트 실제 실행, 기능별 자원 격리 및 복구 지표 검증 |
+
 ## 학습 상태
 
 자료 발행과 학습 상태는 별개입니다. Published: 자료 발행, In Progress: 학습 진행 중, Studied: 학습 완료·일부 검증 보류, Verified: 학습 및 계획된 이해도 검증 완료. 실습 생략 여부는 회고에 명시합니다. 새 발행 자료에 별도 학습 상태가 없으면 Published로 간주합니다.
@@ -60,3 +62,4 @@
 | 2026-12-14 | Studied | 2주차 Day 1 학습 완료; 코드 리뷰 및 FIFO 추적 통과, 분할 상환 독립 증명과 실제 테스트·성능 측정 보류 |
 | 2026-12-15 | Studied | 2주차 Day 2 완료; JVM 탐색 실험 수행, 인과관계 및 CAS 테스트 추가 검증 필요 |
 | 2026-12-16 | Studied | 복제·Quorum 및 Leader 선출 기본 학습 완료; Daily B/C 및 Raft 세부 검증 보류 |
+| 2026-12-17 | Studied | 2주차 Day 4 학습 완료; 실제 테스트와 일부 계산·복구 지표 독립 검증 보류 |
