@@ -52,6 +52,8 @@
 
 | 2026-12-21 | Open/Closed 부하 모델, Coordinated Omission, Little’s Law, Bounded Queue, Deadline, Goodput, CompletableFuture와 Executor 생명주기 | 처리 용량 800 RPS·대기 예산 400ms·큐 용량 320건을 계산하고 포화·거부량은 교정 후 이해. Kotlin OverloadController 구현 코드 리뷰: 수락·거부·실행 전 만료·성공·실패의 지표 및 Future 결과 분리. Queue 포화와 100개 동시 제출 테스트 완료(학습자 보고, 독립 실행 미수행); 만료 테스트의 예외 처리 교정, 실제 통과 여부 미확인. 작업 실패 후 후속 작업 및 Future 취소는 이론 검증으로 진행. A~D 정책 비교에서 대기 시간과 Goodput·꼬리 지연 관계를 설명; 큐 대기 예산 기준과 실행 전 검사의 한계는 보완 필요. Spring Boot 실습 환경 부재로 k6는 실험 설계 및 이론 비교만 진행, 실측값 없음 | Open/Closed와 VU 산정 독립 복습, 가짜 시계 기반 재현 및 작업 실패·취소 테스트, 실행/응답 예산을 고려한 Deadline 검사, 실제 k6 Goodput·p99·실패율·복구 시간 검증 |
 
+| 2026-12-22 | 2주차 종합 복습: 두 스택 큐 비용, Cache Coherence·False Sharing·CAS, Quorum 교집합, Fencing·Cooldown, Queue·Deadline, Error Budget·Burn Rate, TCO·ROI·기회비용 | A: 내부 연산 횟수·총비용 상한 3N+M 독립 정답, 호출당 분할 상환 O(1)은 교정 필요; 잠재 함수 독립 검증 보류. False Sharing 경계 및 실험 통제 변수 보완, Lost Update와 LongAdder 선택 정답. B: 읽기/쓰기 교집합·허용 장애 수·분할 가용성 정답; 쓰기/쓰기 교집합 및 합의와 원자적 갱신의 차이 교정. 마지막 호출 기준 4,400ms 재개 및 추가 호출 차단 필요성 정답. C: 7문항 중 6개 정답, 소진 시간 3초 교정. D: Error Budget 3,000건·잔여 600건·소비율 80%·Burn Rate 6배 모두 정답; TCO·총편익·순편익 및 월 편익 임계점 약 96.67만원 정답, ROI와 기회비용 및 사용자 성공 지표 보완 필요. 새 코드 실행·부하 측정 없음 | 분할 상환 비용의 독립 증명과 잠재 함수, 쓰기 교집합의 목적, Queue 소진율, 순편익 기준 ROI·기회비용 및 Goodput/실패율을 우선 재검증 |
+
 ## 학습 상태
 
 자료 발행과 학습 상태는 별개입니다. Published: 자료 발행, In Progress: 학습 진행 중, Studied: 학습 완료·일부 검증 보류, Verified: 학습 및 계획된 이해도 검증 완료. 실습 생략 여부는 회고에 명시합니다. 새 발행 자료에 별도 학습 상태가 없으면 Published로 간주합니다.
@@ -71,3 +73,4 @@
 | 2026-12-17 | Studied | 2주차 Day 4 학습 완료; 실제 테스트와 일부 계산·복구 지표 독립 검증 보류 |
 | 2026-12-18 | Studied | 2주차 Day 5 학습 완료; 경제성 계산 및 출시 정책 구체화 독립 검증 보류 |
 | 2026-12-21 | Studied | 과부하 제어 학습 및 Kotlin 구현·동시 제출 테스트 완료(학습자 보고); k6 실측과 일부 검증 보류 |
+| 2026-12-22 | Studied | 2주차 종합 복습 완료; 분할 상환·잠재 함수·소진 시간·ROI·기회비용·사용자 성공 지표 추가 독립 검증 필요 |
