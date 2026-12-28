@@ -23,6 +23,7 @@
 | 2026-12-23 | CS · 알고리즘 | [Heap, Priority Queue와 Deadline Scheduling](Daily/2026/12/2026-12-23.md) |
 | 2026-12-24 | 아키텍처 | [Adaptive Concurrency Control: 지연 기반 동시성 제어](Daily/2026/12/2026-12-24.md) |
 | 2026-12-28 | CS · 알고리즘 | [균형 이진 탐색 트리와 구간 예약](Daily/2026/12/2026-12-28.md) |
+| 2026-12-29 | CS · 시스템 원리 | [B+Tree와 InnoDB 인덱스의 비용 모델](Daily/2026/12/2026-12-29.md) |
 
 ## 학습 회고
 
