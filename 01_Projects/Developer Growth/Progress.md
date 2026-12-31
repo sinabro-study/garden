@@ -26,6 +26,7 @@
 | 2026-12-29 | CS · 시스템 원리 | [B+Tree와 InnoDB 인덱스의 비용 모델](Daily/2026/12/2026-12-29.md) |
 | 2026-12-30 | 분산 시스템 | [Raft와 로그 복제: 과반수 복제에서 안전한 커밋까지](Daily/2026/12/2026-12-30.md) |
 | 2026-12-31 | 아키텍처 | [다중 Feedback Control Loop: HPA와 동시성 제어의 상호작용](Daily/2026/12/2026-12-31.md) |
+| 2027-01-01 | Product & Business | [신뢰성의 경제학: Cost per Successful Outcome과 한계편익](Daily/2027/01/2027-01-01.md) |
 
 ## 학습 회고
 
